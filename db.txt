@@ -1,0 +1,1474 @@
+USE [master]
+GO
+/****** Object:  Database [FinTracker]    Script Date: 08-12-2026 17:05:26 ******/
+CREATE DATABASE [FinTracker]
+ CONTAINMENT = NONE
+ ON  PRIMARY 
+( NAME = N'FinTracker', FILENAME = N'C:\Program Files\Microsoft SQL Server\MSSQL16.MSSQLSERVER\MSSQL\DATA\FinTracker.mdf' , SIZE = 8192KB , MAXSIZE = UNLIMITED, FILEGROWTH = 65536KB )
+ LOG ON 
+( NAME = N'FinTracker_log', FILENAME = N'C:\Program Files\Microsoft SQL Server\MSSQL16.MSSQLSERVER\MSSQL\DATA\FinTracker_log.ldf' , SIZE = 8192KB , MAXSIZE = 2048GB , FILEGROWTH = 65536KB )
+ WITH CATALOG_COLLATION = DATABASE_DEFAULT, LEDGER = OFF
+GO
+ALTER DATABASE [FinTracker] SET COMPATIBILITY_LEVEL = 160
+GO
+IF (1 = FULLTEXTSERVICEPROPERTY('IsFullTextInstalled'))
+begin
+EXEC [FinTracker].[dbo].[sp_fulltext_database] @action = 'enable'
+end
+GO
+ALTER DATABASE [FinTracker] SET ANSI_NULL_DEFAULT OFF 
+GO
+ALTER DATABASE [FinTracker] SET ANSI_NULLS OFF 
+GO
+ALTER DATABASE [FinTracker] SET ANSI_PADDING OFF 
+GO
+ALTER DATABASE [FinTracker] SET ANSI_WARNINGS OFF 
+GO
+ALTER DATABASE [FinTracker] SET ARITHABORT OFF 
+GO
+ALTER DATABASE [FinTracker] SET AUTO_CLOSE OFF 
+GO
+ALTER DATABASE [FinTracker] SET AUTO_SHRINK OFF 
+GO
+ALTER DATABASE [FinTracker] SET AUTO_UPDATE_STATISTICS ON 
+GO
+ALTER DATABASE [FinTracker] SET CURSOR_CLOSE_ON_COMMIT OFF 
+GO
+ALTER DATABASE [FinTracker] SET CURSOR_DEFAULT  GLOBAL 
+GO
+ALTER DATABASE [FinTracker] SET CONCAT_NULL_YIELDS_NULL OFF 
+GO
+ALTER DATABASE [FinTracker] SET NUMERIC_ROUNDABORT OFF 
+GO
+ALTER DATABASE [FinTracker] SET QUOTED_IDENTIFIER OFF 
+GO
+ALTER DATABASE [FinTracker] SET RECURSIVE_TRIGGERS OFF 
+GO
+ALTER DATABASE [FinTracker] SET  ENABLE_BROKER 
+GO
+ALTER DATABASE [FinTracker] SET AUTO_UPDATE_STATISTICS_ASYNC OFF 
+GO
+ALTER DATABASE [FinTracker] SET DATE_CORRELATION_OPTIMIZATION OFF 
+GO
+ALTER DATABASE [FinTracker] SET TRUSTWORTHY OFF 
+GO
+ALTER DATABASE [FinTracker] SET ALLOW_SNAPSHOT_ISOLATION OFF 
+GO
+ALTER DATABASE [FinTracker] SET PARAMETERIZATION SIMPLE 
+GO
+ALTER DATABASE [FinTracker] SET READ_COMMITTED_SNAPSHOT OFF 
+GO
+ALTER DATABASE [FinTracker] SET HONOR_BROKER_PRIORITY OFF 
+GO
+ALTER DATABASE [FinTracker] SET RECOVERY FULL 
+GO
+ALTER DATABASE [FinTracker] SET  MULTI_USER 
+GO
+ALTER DATABASE [FinTracker] SET PAGE_VERIFY CHECKSUM  
+GO
+ALTER DATABASE [FinTracker] SET DB_CHAINING OFF 
+GO
+ALTER DATABASE [FinTracker] SET FILESTREAM( NON_TRANSACTED_ACCESS = OFF ) 
+GO
+ALTER DATABASE [FinTracker] SET TARGET_RECOVERY_TIME = 60 SECONDS 
+GO
+ALTER DATABASE [FinTracker] SET DELAYED_DURABILITY = DISABLED 
+GO
+ALTER DATABASE [FinTracker] SET ACCELERATED_DATABASE_RECOVERY = OFF  
+GO
+EXEC sys.sp_db_vardecimal_storage_format N'FinTracker', N'ON'
+GO
+ALTER DATABASE [FinTracker] SET QUERY_STORE = ON
+GO
+ALTER DATABASE [FinTracker] SET QUERY_STORE (OPERATION_MODE = READ_WRITE, CLEANUP_POLICY = (STALE_QUERY_THRESHOLD_DAYS = 30), DATA_FLUSH_INTERVAL_SECONDS = 900, INTERVAL_LENGTH_MINUTES = 60, MAX_STORAGE_SIZE_MB = 1000, QUERY_CAPTURE_MODE = AUTO, SIZE_BASED_CLEANUP_MODE = AUTO, MAX_PLANS_PER_QUERY = 200, WAIT_STATS_CAPTURE_MODE = ON)
+GO
+USE [FinTracker]
+GO
+/****** Object:  Table [dbo].[People]    Script Date: 08-12-2026 17:05:26 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[People](
+	[PersonId] [int] IDENTITY(1,1) NOT NULL,
+	[FullName] [nvarchar](150) NOT NULL,
+	[Email] [nvarchar](200) NULL,
+	[Role] [nvarchar](20) NOT NULL,
+	[IsActive] [bit] NOT NULL,
+	[CreatedAt] [datetime2](0) NOT NULL,
+ CONSTRAINT [PK_People] PRIMARY KEY CLUSTERED 
+(
+	[PersonId] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Clients]    Script Date: 08-12-2026 17:05:26 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Clients](
+	[ClientId] [int] IDENTITY(1,1) NOT NULL,
+	[Name] [nvarchar](200) NOT NULL,
+	[IsActive] [bit] NOT NULL,
+	[CreatedAt] [datetime2](0) NOT NULL,
+ CONSTRAINT [PK_Clients] PRIMARY KEY CLUSTERED 
+(
+	[ClientId] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[ServiceAreas]    Script Date: 08-12-2026 17:05:26 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[ServiceAreas](
+	[ServiceAreaId] [int] IDENTITY(1,1) NOT NULL,
+	[Name] [nvarchar](150) NOT NULL,
+	[IsActive] [bit] NOT NULL,
+ CONSTRAINT [PK_ServiceAreas] PRIMARY KEY CLUSTERED 
+(
+	[ServiceAreaId] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Projects]    Script Date: 08-12-2026 17:05:26 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Projects](
+	[ProjectId] [int] IDENTITY(1,1) NOT NULL,
+	[WbsL2] [nvarchar](50) NOT NULL,
+	[WbsDescription] [nvarchar](500) NULL,
+	[ClientId] [int] NOT NULL,
+	[PartnerId] [int] NOT NULL,
+	[DirectorId] [int] NULL,
+	[ManagerId] [int] NOT NULL,
+	[ServiceAreaId] [int] NULL,
+	[BillingType] [nvarchar](10) NOT NULL,
+	[Status] [nvarchar](10) NOT NULL,
+	[StartDate] [date] NULL,
+	[ClosedDate] [date] NULL,
+	[ClosureReason] [nvarchar](500) NULL,
+	[CreatedAt] [datetime2](0) NOT NULL,
+	[UpdatedAt] [datetime2](0) NOT NULL,
+	[UpdatedBy] [nvarchar](100) NULL,
+ CONSTRAINT [PK_Projects] PRIMARY KEY CLUSTERED 
+(
+	[ProjectId] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[ActionItems]    Script Date: 08-12-2026 17:05:26 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[ActionItems](
+	[ActionItemId] [int] IDENTITY(1,1) NOT NULL,
+	[ProjectId] [int] NOT NULL,
+	[Title] [nvarchar](300) NOT NULL,
+	[Description] [nvarchar](1000) NULL,
+	[Source] [nvarchar](10) NOT NULL,
+	[Status] [nvarchar](12) NOT NULL,
+	[Priority] [nvarchar](6) NOT NULL,
+	[DueDate] [date] NULL,
+	[PeriodMonth] [date] NULL,
+	[InvoiceTrackingId] [int] NULL,
+	[RecurringActionId] [int] NULL,
+	[CompletedDate] [date] NULL,
+	[CreatedAt] [datetime2](0) NOT NULL,
+	[UpdatedAt] [datetime2](0) NOT NULL,
+ CONSTRAINT [PK_ActionItems] PRIMARY KEY CLUSTERED 
+(
+	[ActionItemId] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  View [dbo].[vw_ProjectOverview]    Script Date: 08-12-2026 17:05:26 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+
+/* ---------- Reporting view: current state of every project ---------- */
+CREATE   VIEW [dbo].[vw_ProjectOverview]
+AS
+SELECT  p.ProjectId,
+        p.WbsL2,
+        p.WbsDescription,
+        c.Name           AS ClientName,
+        pp.FullName      AS PartnerName,
+        pd.FullName      AS DirectorName,
+        pm.FullName      AS ManagerName,
+        sa.Name          AS ServiceArea,
+        p.BillingType,
+        p.Status,
+        (SELECT COUNT(*) FROM dbo.ActionItems a
+          WHERE a.ProjectId = p.ProjectId AND a.Status IN (N'Open', N'InProgress')) AS OpenActionItems
+FROM    dbo.Projects p
+JOIN    dbo.Clients  c  ON c.ClientId  = p.ClientId
+JOIN    dbo.People   pp ON pp.PersonId = p.PartnerId
+LEFT JOIN dbo.People pd ON pd.PersonId = p.DirectorId
+JOIN    dbo.People   pm ON pm.PersonId = p.ManagerId
+LEFT JOIN dbo.ServiceAreas sa ON sa.ServiceAreaId = p.ServiceAreaId;
+
+GO
+/****** Object:  Table [dbo].[ActionItemUpdates]    Script Date: 08-12-2026 17:05:26 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[ActionItemUpdates](
+	[UpdateId] [int] IDENTITY(1,1) NOT NULL,
+	[ActionItemId] [int] NOT NULL,
+	[UpdateDate] [date] NOT NULL,
+	[UpdateText] [nvarchar](2000) NOT NULL,
+	[CreatedAt] [datetime2](0) NOT NULL,
+ CONSTRAINT [PK_ActionItemUpdates] PRIMARY KEY CLUSTERED 
+(
+	[UpdateId] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[AuditLog]    Script Date: 08-12-2026 17:05:26 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[AuditLog](
+	[AuditId] [bigint] IDENTITY(1,1) NOT NULL,
+	[EntityName] [nvarchar](50) NOT NULL,
+	[EntityId] [int] NOT NULL,
+	[Action] [nvarchar](30) NOT NULL,
+	[Details] [nvarchar](2000) NULL,
+	[ChangedBy] [nvarchar](100) NULL,
+	[ChangedAt] [datetime2](0) NOT NULL,
+ CONSTRAINT [PK_AuditLog] PRIMARY KEY CLUSTERED 
+(
+	[AuditId] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[GeneralActionItems]    Script Date: 08-12-2026 17:05:26 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[GeneralActionItems](
+	[GeneralActionItemId] [int] IDENTITY(1,1) NOT NULL,
+	[PersonId] [int] NOT NULL,
+	[Title] [nvarchar](300) NOT NULL,
+	[Description] [nvarchar](1000) NULL,
+	[Status] [nvarchar](12) NOT NULL,
+	[Priority] [nvarchar](6) NOT NULL,
+	[DueDate] [date] NULL,
+	[CompletedDate] [date] NULL,
+	[CreatedAt] [datetime2](0) NOT NULL,
+	[UpdatedAt] [datetime2](0) NOT NULL,
+ CONSTRAINT [PK_GeneralActionItems] PRIMARY KEY CLUSTERED 
+(
+	[GeneralActionItemId] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[GeneralActionItemUpdates]    Script Date: 08-12-2026 17:05:26 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[GeneralActionItemUpdates](
+	[UpdateId] [int] IDENTITY(1,1) NOT NULL,
+	[GeneralActionItemId] [int] NOT NULL,
+	[UpdateDate] [date] NOT NULL,
+	[UpdateText] [nvarchar](2000) NOT NULL,
+	[CreatedAt] [datetime2](0) NOT NULL,
+ CONSTRAINT [PK_GeneralActionItemUpdates] PRIMARY KEY CLUSTERED 
+(
+	[UpdateId] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[GeneralUpdates]    Script Date: 08-12-2026 17:05:26 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[GeneralUpdates](
+	[GeneralUpdateId] [int] IDENTITY(1,1) NOT NULL,
+	[ProjectId] [int] NOT NULL,
+	[UpdateText] [nvarchar](2000) NOT NULL,
+	[CreatedAt] [datetime2](0) NOT NULL,
+ CONSTRAINT [PK_GeneralUpdates] PRIMARY KEY CLUSTERED 
+(
+	[GeneralUpdateId] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[InvoiceTracking]    Script Date: 08-12-2026 17:05:26 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[InvoiceTracking](
+	[InvoiceTrackingId] [int] IDENTITY(1,1) NOT NULL,
+	[ProjectId] [int] NOT NULL,
+	[PeriodMonth] [date] NOT NULL,
+	[Status] [nvarchar](15) NOT NULL,
+	[InvoiceNumber] [nvarchar](50) NULL,
+	[InvoiceAmount] [decimal](18, 2) NULL,
+	[InvoiceDate] [date] NULL,
+	[Remarks] [nvarchar](1000) NULL,
+	[UpdatedAt] [datetime2](0) NOT NULL,
+ CONSTRAINT [PK_InvoiceTracking] PRIMARY KEY CLUSTERED 
+(
+	[InvoiceTrackingId] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[ProjectNotes]    Script Date: 08-12-2026 17:05:26 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[ProjectNotes](
+	[NoteId] [int] IDENTITY(1,1) NOT NULL,
+	[ProjectId] [int] NOT NULL,
+	[NoteDate] [date] NOT NULL,
+	[NoteText] [nvarchar](max) NOT NULL,
+	[CreatedAt] [datetime2](0) NOT NULL,
+ CONSTRAINT [PK_ProjectNotes] PRIMARY KEY CLUSTERED 
+(
+	[NoteId] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[RecurringActions]    Script Date: 08-12-2026 17:05:26 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[RecurringActions](
+	[RecurringActionId] [int] IDENTITY(1,1) NOT NULL,
+	[ProjectId] [int] NOT NULL,
+	[Title] [nvarchar](300) NOT NULL,
+	[Description] [nvarchar](1000) NULL,
+	[Frequency] [nvarchar](10) NOT NULL,
+	[DueDay] [tinyint] NOT NULL,
+	[StartMonth] [date] NOT NULL,
+	[EndMonth] [date] NULL,
+	[IsActive] [bit] NOT NULL,
+	[CreatedAt] [datetime2](0) NOT NULL,
+ CONSTRAINT [PK_RecurringActions] PRIMARY KEY CLUSTERED 
+(
+	[RecurringActionId] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+SET IDENTITY_INSERT [dbo].[ActionItems] ON 
+GO
+INSERT [dbo].[ActionItems] ([ActionItemId], [ProjectId], [Title], [Description], [Source], [Status], [Priority], [DueDate], [PeriodMonth], [InvoiceTrackingId], [RecurringActionId], [CompletedDate], [CreatedAt], [UpdatedAt]) VALUES (3, 2, N'Raise invoice – Oct 2026', NULL, N'Invoice', N'Cancelled', N'Normal', CAST(N'2026-10-31' AS Date), CAST(N'2026-10-01' AS Date), 2, NULL, CAST(N'2026-10-12' AS Date), CAST(N'2026-10-12T13:42:06.0000000' AS DateTime2), CAST(N'2026-10-12T13:42:12.0000000' AS DateTime2))
+GO
+INSERT [dbo].[ActionItems] ([ActionItemId], [ProjectId], [Title], [Description], [Source], [Status], [Priority], [DueDate], [PeriodMonth], [InvoiceTrackingId], [RecurringActionId], [CompletedDate], [CreatedAt], [UpdatedAt]) VALUES (4, 3, N'Raise invoice – Oct 2026', NULL, N'Invoice', N'Cancelled', N'Normal', CAST(N'2026-10-31' AS Date), CAST(N'2026-10-01' AS Date), 3, NULL, CAST(N'2026-10-26' AS Date), CAST(N'2026-10-12T13:44:38.0000000' AS DateTime2), CAST(N'2026-10-26T18:12:59.0000000' AS DateTime2))
+GO
+INSERT [dbo].[ActionItems] ([ActionItemId], [ProjectId], [Title], [Description], [Source], [Status], [Priority], [DueDate], [PeriodMonth], [InvoiceTrackingId], [RecurringActionId], [CompletedDate], [CreatedAt], [UpdatedAt]) VALUES (5, 4, N'Invoice raised – Oct 2026', NULL, N'Invoice', N'Cancelled', N'Normal', CAST(N'2026-10-31' AS Date), CAST(N'2026-10-01' AS Date), 4, NULL, CAST(N'2026-11-03' AS Date), CAST(N'2026-10-12T13:45:17.0000000' AS DateTime2), CAST(N'2026-11-03T11:13:36.0000000' AS DateTime2))
+GO
+INSERT [dbo].[ActionItems] ([ActionItemId], [ProjectId], [Title], [Description], [Source], [Status], [Priority], [DueDate], [PeriodMonth], [InvoiceTrackingId], [RecurringActionId], [CompletedDate], [CreatedAt], [UpdatedAt]) VALUES (6, 5, N'Invoice raised – Oct 2026', NULL, N'Invoice', N'Done', N'Normal', CAST(N'2026-10-31' AS Date), CAST(N'2026-10-01' AS Date), 5, NULL, CAST(N'2026-11-16' AS Date), CAST(N'2026-10-12T13:46:27.0000000' AS DateTime2), CAST(N'2026-11-16T11:17:14.0000000' AS DateTime2))
+GO
+INSERT [dbo].[ActionItems] ([ActionItemId], [ProjectId], [Title], [Description], [Source], [Status], [Priority], [DueDate], [PeriodMonth], [InvoiceTrackingId], [RecurringActionId], [CompletedDate], [CreatedAt], [UpdatedAt]) VALUES (7, 9, N'Invoice raised – Oct 2026', NULL, N'Invoice', N'Done', N'Normal', CAST(N'2026-10-31' AS Date), CAST(N'2026-10-01' AS Date), 6, NULL, CAST(N'2026-11-16' AS Date), CAST(N'2026-10-12T13:50:41.0000000' AS DateTime2), CAST(N'2026-11-16T11:05:38.0000000' AS DateTime2))
+GO
+INSERT [dbo].[ActionItems] ([ActionItemId], [ProjectId], [Title], [Description], [Source], [Status], [Priority], [DueDate], [PeriodMonth], [InvoiceTrackingId], [RecurringActionId], [CompletedDate], [CreatedAt], [UpdatedAt]) VALUES (8, 10, N'Invoice raised – Oct 2026', NULL, N'Invoice', N'Done', N'Normal', CAST(N'2026-10-31' AS Date), CAST(N'2026-10-01' AS Date), 7, NULL, CAST(N'2026-11-03' AS Date), CAST(N'2026-10-12T13:51:41.0000000' AS DateTime2), CAST(N'2026-11-03T11:08:52.0000000' AS DateTime2))
+GO
+INSERT [dbo].[ActionItems] ([ActionItemId], [ProjectId], [Title], [Description], [Source], [Status], [Priority], [DueDate], [PeriodMonth], [InvoiceTrackingId], [RecurringActionId], [CompletedDate], [CreatedAt], [UpdatedAt]) VALUES (9, 11, N'Invoice raised – Oct 2026', NULL, N'Invoice', N'Done', N'Normal', CAST(N'2026-10-31' AS Date), CAST(N'2026-10-01' AS Date), 8, NULL, CAST(N'2026-11-03' AS Date), CAST(N'2026-10-12T13:52:22.0000000' AS DateTime2), CAST(N'2026-11-03T11:12:18.0000000' AS DateTime2))
+GO
+INSERT [dbo].[ActionItems] ([ActionItemId], [ProjectId], [Title], [Description], [Source], [Status], [Priority], [DueDate], [PeriodMonth], [InvoiceTrackingId], [RecurringActionId], [CompletedDate], [CreatedAt], [UpdatedAt]) VALUES (10, 12, N'Invoice raised – Oct 2026', NULL, N'Invoice', N'Done', N'Normal', CAST(N'2026-10-31' AS Date), CAST(N'2026-10-01' AS Date), 9, NULL, CAST(N'2026-12-01' AS Date), CAST(N'2026-10-12T13:53:48.0000000' AS DateTime2), CAST(N'2026-12-01T11:05:49.0000000' AS DateTime2))
+GO
+INSERT [dbo].[ActionItems] ([ActionItemId], [ProjectId], [Title], [Description], [Source], [Status], [Priority], [DueDate], [PeriodMonth], [InvoiceTrackingId], [RecurringActionId], [CompletedDate], [CreatedAt], [UpdatedAt]) VALUES (11, 16, N'Invoice raised – Oct 2026', NULL, N'Invoice', N'Done', N'Normal', CAST(N'2026-10-31' AS Date), CAST(N'2026-10-01' AS Date), 10, NULL, CAST(N'2026-12-01' AS Date), CAST(N'2026-10-12T13:56:40.0000000' AS DateTime2), CAST(N'2026-12-01T11:09:29.0000000' AS DateTime2))
+GO
+INSERT [dbo].[ActionItems] ([ActionItemId], [ProjectId], [Title], [Description], [Source], [Status], [Priority], [DueDate], [PeriodMonth], [InvoiceTrackingId], [RecurringActionId], [CompletedDate], [CreatedAt], [UpdatedAt]) VALUES (12, 17, N'Invoice raised – Oct 2026', NULL, N'Invoice', N'Done', N'Normal', CAST(N'2026-10-31' AS Date), CAST(N'2026-10-01' AS Date), 11, NULL, CAST(N'2026-11-03' AS Date), CAST(N'2026-10-12T13:57:18.0000000' AS DateTime2), CAST(N'2026-11-03T11:12:48.0000000' AS DateTime2))
+GO
+INSERT [dbo].[ActionItems] ([ActionItemId], [ProjectId], [Title], [Description], [Source], [Status], [Priority], [DueDate], [PeriodMonth], [InvoiceTrackingId], [RecurringActionId], [CompletedDate], [CreatedAt], [UpdatedAt]) VALUES (13, 19, N'Invoice raised – Oct 2026', NULL, N'Invoice', N'Done', N'Normal', CAST(N'2026-10-31' AS Date), CAST(N'2026-10-01' AS Date), 12, NULL, CAST(N'2026-12-01' AS Date), CAST(N'2026-10-12T14:01:35.0000000' AS DateTime2), CAST(N'2026-12-01T11:09:43.0000000' AS DateTime2))
+GO
+INSERT [dbo].[ActionItems] ([ActionItemId], [ProjectId], [Title], [Description], [Source], [Status], [Priority], [DueDate], [PeriodMonth], [InvoiceTrackingId], [RecurringActionId], [CompletedDate], [CreatedAt], [UpdatedAt]) VALUES (14, 20, N'Invoice raised – Oct 2026', NULL, N'Invoice', N'Done', N'Normal', CAST(N'2026-10-31' AS Date), CAST(N'2026-10-01' AS Date), 13, NULL, CAST(N'2026-12-01' AS Date), CAST(N'2026-10-12T14:02:21.0000000' AS DateTime2), CAST(N'2026-12-01T11:05:29.0000000' AS DateTime2))
+GO
+INSERT [dbo].[ActionItems] ([ActionItemId], [ProjectId], [Title], [Description], [Source], [Status], [Priority], [DueDate], [PeriodMonth], [InvoiceTrackingId], [RecurringActionId], [CompletedDate], [CreatedAt], [UpdatedAt]) VALUES (15, 21, N'Invoice raised – Oct 2026', NULL, N'Invoice', N'Done', N'Normal', CAST(N'2026-10-31' AS Date), CAST(N'2026-10-01' AS Date), 14, NULL, CAST(N'2026-12-01' AS Date), CAST(N'2026-10-12T14:03:03.0000000' AS DateTime2), CAST(N'2026-12-01T11:04:36.0000000' AS DateTime2))
+GO
+INSERT [dbo].[ActionItems] ([ActionItemId], [ProjectId], [Title], [Description], [Source], [Status], [Priority], [DueDate], [PeriodMonth], [InvoiceTrackingId], [RecurringActionId], [CompletedDate], [CreatedAt], [UpdatedAt]) VALUES (16, 22, N'Invoice raised – Oct 2026', NULL, N'Invoice', N'Done', N'Normal', CAST(N'2026-10-31' AS Date), CAST(N'2026-10-01' AS Date), 15, NULL, CAST(N'2026-12-01' AS Date), CAST(N'2026-10-12T14:03:29.0000000' AS DateTime2), CAST(N'2026-12-01T11:05:06.0000000' AS DateTime2))
+GO
+INSERT [dbo].[ActionItems] ([ActionItemId], [ProjectId], [Title], [Description], [Source], [Status], [Priority], [DueDate], [PeriodMonth], [InvoiceTrackingId], [RecurringActionId], [CompletedDate], [CreatedAt], [UpdatedAt]) VALUES (17, 23, N'Invoice raised – Oct 2026', NULL, N'Invoice', N'Done', N'Normal', CAST(N'2026-10-31' AS Date), CAST(N'2026-10-01' AS Date), 16, NULL, CAST(N'2026-11-16' AS Date), CAST(N'2026-10-12T14:04:25.0000000' AS DateTime2), CAST(N'2026-11-16T11:04:08.0000000' AS DateTime2))
+GO
+INSERT [dbo].[ActionItems] ([ActionItemId], [ProjectId], [Title], [Description], [Source], [Status], [Priority], [DueDate], [PeriodMonth], [InvoiceTrackingId], [RecurringActionId], [CompletedDate], [CreatedAt], [UpdatedAt]) VALUES (18, 24, N'Invoice raised – Oct 2026', NULL, N'Invoice', N'Done', N'Normal', CAST(N'2026-10-31' AS Date), CAST(N'2026-10-01' AS Date), 17, NULL, CAST(N'2026-11-16' AS Date), CAST(N'2026-10-12T14:05:22.0000000' AS DateTime2), CAST(N'2026-11-16T11:04:14.0000000' AS DateTime2))
+GO
+INSERT [dbo].[ActionItems] ([ActionItemId], [ProjectId], [Title], [Description], [Source], [Status], [Priority], [DueDate], [PeriodMonth], [InvoiceTrackingId], [RecurringActionId], [CompletedDate], [CreatedAt], [UpdatedAt]) VALUES (19, 25, N'Raise invoice – Oct 2026', NULL, N'Invoice', N'Open', N'Normal', CAST(N'2026-10-31' AS Date), CAST(N'2026-10-01' AS Date), 18, NULL, NULL, CAST(N'2026-10-12T14:06:00.0000000' AS DateTime2), CAST(N'2026-11-16T11:17:00.0000000' AS DateTime2))
+GO
+INSERT [dbo].[ActionItems] ([ActionItemId], [ProjectId], [Title], [Description], [Source], [Status], [Priority], [DueDate], [PeriodMonth], [InvoiceTrackingId], [RecurringActionId], [CompletedDate], [CreatedAt], [UpdatedAt]) VALUES (20, 1, N'Invoice raised – Oct 2026', NULL, N'Invoice', N'Done', N'Normal', CAST(N'2026-10-31' AS Date), CAST(N'2026-10-01' AS Date), 1, NULL, CAST(N'2026-11-03' AS Date), CAST(N'2026-10-26T13:16:13.0000000' AS DateTime2), CAST(N'2026-11-03T11:23:11.0000000' AS DateTime2))
+GO
+INSERT [dbo].[ActionItems] ([ActionItemId], [ProjectId], [Title], [Description], [Source], [Status], [Priority], [DueDate], [PeriodMonth], [InvoiceTrackingId], [RecurringActionId], [CompletedDate], [CreatedAt], [UpdatedAt]) VALUES (39, 3, N'Code closure to be done', NULL, N'Manual', N'Open', N'Normal', CAST(N'2026-12-04' AS Date), NULL, NULL, NULL, NULL, CAST(N'2026-10-26T13:39:19.0000000' AS DateTime2), CAST(N'2026-11-30T11:04:51.0000000' AS DateTime2))
+GO
+INSERT [dbo].[ActionItems] ([ActionItemId], [ProjectId], [Title], [Description], [Source], [Status], [Priority], [DueDate], [PeriodMonth], [InvoiceTrackingId], [RecurringActionId], [CompletedDate], [CreatedAt], [UpdatedAt]) VALUES (40, 3, N'Additional WIP to be addressed', NULL, N'Manual', N'Open', N'Normal', CAST(N'2026-12-04' AS Date), NULL, NULL, NULL, NULL, CAST(N'2026-10-26T13:39:45.0000000' AS DateTime2), CAST(N'2026-11-30T11:04:33.0000000' AS DateTime2))
+GO
+INSERT [dbo].[ActionItems] ([ActionItemId], [ProjectId], [Title], [Description], [Source], [Status], [Priority], [DueDate], [PeriodMonth], [InvoiceTrackingId], [RecurringActionId], [CompletedDate], [CreatedAt], [UpdatedAt]) VALUES (41, 4, N'Timesheet modification request pending', NULL, N'Manual', N'Open', N'Normal', CAST(N'2026-11-19' AS Date), NULL, NULL, NULL, NULL, CAST(N'2026-10-26T13:40:14.0000000' AS DateTime2), CAST(N'2026-11-16T11:09:34.0000000' AS DateTime2))
+GO
+INSERT [dbo].[ActionItems] ([ActionItemId], [ProjectId], [Title], [Description], [Source], [Status], [Priority], [DueDate], [PeriodMonth], [InvoiceTrackingId], [RecurringActionId], [CompletedDate], [CreatedAt], [UpdatedAt]) VALUES (42, 5, N'ATB approval pending for Sep', NULL, N'Manual', N'Done', N'Normal', CAST(N'2026-10-30' AS Date), NULL, NULL, NULL, CAST(N'2026-11-03' AS Date), CAST(N'2026-10-26T13:40:46.0000000' AS DateTime2), CAST(N'2026-11-03T11:20:58.0000000' AS DateTime2))
+GO
+INSERT [dbo].[ActionItems] ([ActionItemId], [ProjectId], [Title], [Description], [Source], [Status], [Priority], [DueDate], [PeriodMonth], [InvoiceTrackingId], [RecurringActionId], [CompletedDate], [CreatedAt], [UpdatedAt]) VALUES (43, 7, N'Followup for Invoice', NULL, N'Manual', N'Done', N'Normal', CAST(N'2026-10-30' AS Date), NULL, NULL, NULL, CAST(N'2026-11-03' AS Date), CAST(N'2026-10-26T13:41:40.0000000' AS DateTime2), CAST(N'2026-11-03T11:17:49.0000000' AS DateTime2))
+GO
+INSERT [dbo].[ActionItems] ([ActionItemId], [ProjectId], [Title], [Description], [Source], [Status], [Priority], [DueDate], [PeriodMonth], [InvoiceTrackingId], [RecurringActionId], [CompletedDate], [CreatedAt], [UpdatedAt]) VALUES (44, 8, N'Follow up with COG and Finsight team for Debtors and pending WIP', NULL, N'Manual', N'Done', N'Normal', CAST(N'2026-10-30' AS Date), NULL, NULL, NULL, CAST(N'2026-11-03' AS Date), CAST(N'2026-10-26T13:43:05.0000000' AS DateTime2), CAST(N'2026-11-03T11:18:07.0000000' AS DateTime2))
+GO
+INSERT [dbo].[ActionItems] ([ActionItemId], [ProjectId], [Title], [Description], [Source], [Status], [Priority], [DueDate], [PeriodMonth], [InvoiceTrackingId], [RecurringActionId], [CompletedDate], [CreatedAt], [UpdatedAt]) VALUES (45, 11, N'Followup for previous invoice', NULL, N'Manual', N'Done', N'Normal', CAST(N'2026-10-30' AS Date), NULL, NULL, NULL, CAST(N'2026-11-03' AS Date), CAST(N'2026-10-26T13:45:34.0000000' AS DateTime2), CAST(N'2026-11-03T11:12:14.0000000' AS DateTime2))
+GO
+INSERT [dbo].[ActionItems] ([ActionItemId], [ProjectId], [Title], [Description], [Source], [Status], [Priority], [DueDate], [PeriodMonth], [InvoiceTrackingId], [RecurringActionId], [CompletedDate], [CreatedAt], [UpdatedAt]) VALUES (46, 12, N'Raise invoice - Sep 2026', NULL, N'Manual', N'Done', N'Normal', CAST(N'2026-10-16' AS Date), NULL, NULL, NULL, CAST(N'2026-11-03' AS Date), CAST(N'2026-10-26T13:46:27.0000000' AS DateTime2), CAST(N'2026-11-03T11:06:10.0000000' AS DateTime2))
+GO
+INSERT [dbo].[ActionItems] ([ActionItemId], [ProjectId], [Title], [Description], [Source], [Status], [Priority], [DueDate], [PeriodMonth], [InvoiceTrackingId], [RecurringActionId], [CompletedDate], [CreatedAt], [UpdatedAt]) VALUES (47, 17, N'Total NSR to be validated', NULL, N'Manual', N'Done', N'Normal', CAST(N'2026-10-30' AS Date), NULL, NULL, NULL, CAST(N'2026-11-03' AS Date), CAST(N'2026-10-26T13:48:09.0000000' AS DateTime2), CAST(N'2026-11-03T11:12:49.0000000' AS DateTime2))
+GO
+INSERT [dbo].[ActionItems] ([ActionItemId], [ProjectId], [Title], [Description], [Source], [Status], [Priority], [DueDate], [PeriodMonth], [InvoiceTrackingId], [RecurringActionId], [CompletedDate], [CreatedAt], [UpdatedAt]) VALUES (49, 20, N'Raise invoice – Sep 2026', NULL, N'Manual', N'Done', N'Normal', CAST(N'2026-10-16' AS Date), NULL, NULL, NULL, CAST(N'2026-12-01' AS Date), CAST(N'2026-10-26T13:59:22.0000000' AS DateTime2), CAST(N'2026-12-01T11:05:27.0000000' AS DateTime2))
+GO
+INSERT [dbo].[ActionItems] ([ActionItemId], [ProjectId], [Title], [Description], [Source], [Status], [Priority], [DueDate], [PeriodMonth], [InvoiceTrackingId], [RecurringActionId], [CompletedDate], [CreatedAt], [UpdatedAt]) VALUES (50, 14, N'0 NSR to be validated', NULL, N'Manual', N'Done', N'Normal', CAST(N'2026-10-30' AS Date), NULL, NULL, NULL, CAST(N'2026-10-26' AS Date), CAST(N'2026-10-26T14:01:14.0000000' AS DateTime2), CAST(N'2026-10-26T14:01:16.0000000' AS DateTime2))
+GO
+INSERT [dbo].[ActionItems] ([ActionItemId], [ProjectId], [Title], [Description], [Source], [Status], [Priority], [DueDate], [PeriodMonth], [InvoiceTrackingId], [RecurringActionId], [CompletedDate], [CreatedAt], [UpdatedAt]) VALUES (69, 6, N'Followup for Invoicing', NULL, N'Manual', N'Open', N'Normal', CAST(N'2026-11-06' AS Date), NULL, NULL, NULL, NULL, CAST(N'2026-11-03T11:03:42.0000000' AS DateTime2), CAST(N'2026-11-03T11:03:42.0000000' AS DateTime2))
+GO
+INSERT [dbo].[ActionItems] ([ActionItemId], [ProjectId], [Title], [Description], [Source], [Status], [Priority], [DueDate], [PeriodMonth], [InvoiceTrackingId], [RecurringActionId], [CompletedDate], [CreatedAt], [UpdatedAt]) VALUES (70, 17, N'Last 2 invoices to be raised in November', NULL, N'Manual', N'Done', N'Normal', CAST(N'2026-11-30' AS Date), NULL, NULL, NULL, CAST(N'2026-12-01' AS Date), CAST(N'2026-11-03T11:12:46.0000000' AS DateTime2), CAST(N'2026-12-01T11:13:20.0000000' AS DateTime2))
+GO
+INSERT [dbo].[ActionItems] ([ActionItemId], [ProjectId], [Title], [Description], [Source], [Status], [Priority], [DueDate], [PeriodMonth], [InvoiceTrackingId], [RecurringActionId], [CompletedDate], [CreatedAt], [UpdatedAt]) VALUES (71, 7, N'-ve WIP to be addressed and utilized', NULL, N'Manual', N'Open', N'Normal', CAST(N'2026-11-19' AS Date), NULL, NULL, NULL, NULL, CAST(N'2026-11-03T11:17:23.0000000' AS DateTime2), CAST(N'2026-11-16T11:12:23.0000000' AS DateTime2))
+GO
+INSERT [dbo].[ActionItems] ([ActionItemId], [ProjectId], [Title], [Description], [Source], [Status], [Priority], [DueDate], [PeriodMonth], [InvoiceTrackingId], [RecurringActionId], [CompletedDate], [CreatedAt], [UpdatedAt]) VALUES (72, 8, N'0 NSR hours to be addressed', NULL, N'Manual', N'Open', N'Normal', CAST(N'2026-11-19' AS Date), NULL, NULL, NULL, NULL, CAST(N'2026-11-03T11:18:56.0000000' AS DateTime2), CAST(N'2026-11-16T11:13:32.0000000' AS DateTime2))
+GO
+INSERT [dbo].[ActionItems] ([ActionItemId], [ProjectId], [Title], [Description], [Source], [Status], [Priority], [DueDate], [PeriodMonth], [InvoiceTrackingId], [RecurringActionId], [CompletedDate], [CreatedAt], [UpdatedAt]) VALUES (73, 28, N'ATB approval pending', NULL, N'Manual', N'Open', N'Normal', CAST(N'2026-11-19' AS Date), NULL, NULL, NULL, NULL, CAST(N'2026-11-16T11:10:46.0000000' AS DateTime2), CAST(N'2026-11-16T11:10:46.0000000' AS DateTime2))
+GO
+INSERT [dbo].[ActionItems] ([ActionItemId], [ProjectId], [Title], [Description], [Source], [Status], [Priority], [DueDate], [PeriodMonth], [InvoiceTrackingId], [RecurringActionId], [CompletedDate], [CreatedAt], [UpdatedAt]) VALUES (74, 18, N'Check budget consumption', NULL, N'Manual', N'Open', N'Normal', CAST(N'2026-11-19' AS Date), NULL, NULL, NULL, NULL, CAST(N'2026-11-16T11:11:44.0000000' AS DateTime2), CAST(N'2026-11-16T11:11:44.0000000' AS DateTime2))
+GO
+INSERT [dbo].[ActionItems] ([ActionItemId], [ProjectId], [Title], [Description], [Source], [Status], [Priority], [DueDate], [PeriodMonth], [InvoiceTrackingId], [RecurringActionId], [CompletedDate], [CreatedAt], [UpdatedAt]) VALUES (75, 10, N'Invoice for November', NULL, N'Manual', N'Done', N'Normal', NULL, NULL, NULL, NULL, CAST(N'2026-11-30' AS Date), CAST(N'2026-11-30T11:03:23.0000000' AS DateTime2), CAST(N'2026-11-30T11:03:26.0000000' AS DateTime2))
+GO
+INSERT [dbo].[ActionItems] ([ActionItemId], [ProjectId], [Title], [Description], [Source], [Status], [Priority], [DueDate], [PeriodMonth], [InvoiceTrackingId], [RecurringActionId], [CompletedDate], [CreatedAt], [UpdatedAt]) VALUES (76, 23, N'Nov month Invoice to be raised', NULL, N'Manual', N'Open', N'Normal', CAST(N'2026-12-04' AS Date), NULL, NULL, NULL, NULL, CAST(N'2026-11-30T11:03:48.0000000' AS DateTime2), CAST(N'2026-11-30T11:03:48.0000000' AS DateTime2))
+GO
+INSERT [dbo].[ActionItems] ([ActionItemId], [ProjectId], [Title], [Description], [Source], [Status], [Priority], [DueDate], [PeriodMonth], [InvoiceTrackingId], [RecurringActionId], [CompletedDate], [CreatedAt], [UpdatedAt]) VALUES (77, 24, N'Nov month Invoice to be raised', NULL, N'Manual', N'Open', N'Normal', CAST(N'2026-12-04' AS Date), NULL, NULL, NULL, NULL, CAST(N'2026-11-30T11:03:54.0000000' AS DateTime2), CAST(N'2026-11-30T11:03:54.0000000' AS DateTime2))
+GO
+INSERT [dbo].[ActionItems] ([ActionItemId], [ProjectId], [Title], [Description], [Source], [Status], [Priority], [DueDate], [PeriodMonth], [InvoiceTrackingId], [RecurringActionId], [CompletedDate], [CreatedAt], [UpdatedAt]) VALUES (78, 21, N'Invoice for Nov 26', NULL, N'Manual', N'Open', N'Normal', CAST(N'2026-12-07' AS Date), NULL, NULL, NULL, NULL, CAST(N'2026-12-01T11:04:54.0000000' AS DateTime2), CAST(N'2026-12-07T11:09:10.0000000' AS DateTime2))
+GO
+INSERT [dbo].[ActionItems] ([ActionItemId], [ProjectId], [Title], [Description], [Source], [Status], [Priority], [DueDate], [PeriodMonth], [InvoiceTrackingId], [RecurringActionId], [CompletedDate], [CreatedAt], [UpdatedAt]) VALUES (79, 22, N'Invoice for Nov 26', NULL, N'Manual', N'Open', N'Normal', CAST(N'2026-12-07' AS Date), NULL, NULL, NULL, NULL, CAST(N'2026-12-01T11:05:16.0000000' AS DateTime2), CAST(N'2026-12-07T11:09:26.0000000' AS DateTime2))
+GO
+INSERT [dbo].[ActionItems] ([ActionItemId], [ProjectId], [Title], [Description], [Source], [Status], [Priority], [DueDate], [PeriodMonth], [InvoiceTrackingId], [RecurringActionId], [CompletedDate], [CreatedAt], [UpdatedAt]) VALUES (80, 20, N'Invoice for Nov 26', NULL, N'Manual', N'InProgress', N'Normal', CAST(N'2026-12-07' AS Date), NULL, NULL, NULL, NULL, CAST(N'2026-12-01T11:05:38.0000000' AS DateTime2), CAST(N'2026-12-07T11:09:41.0000000' AS DateTime2))
+GO
+INSERT [dbo].[ActionItems] ([ActionItemId], [ProjectId], [Title], [Description], [Source], [Status], [Priority], [DueDate], [PeriodMonth], [InvoiceTrackingId], [RecurringActionId], [CompletedDate], [CreatedAt], [UpdatedAt]) VALUES (81, 17, N'Followup for pending invoice clearance', NULL, N'Manual', N'Open', N'Normal', CAST(N'2026-12-08' AS Date), NULL, NULL, NULL, NULL, CAST(N'2026-12-01T11:14:04.0000000' AS DateTime2), CAST(N'2026-12-01T11:14:04.0000000' AS DateTime2))
+GO
+INSERT [dbo].[ActionItems] ([ActionItemId], [ProjectId], [Title], [Description], [Source], [Status], [Priority], [DueDate], [PeriodMonth], [InvoiceTrackingId], [RecurringActionId], [CompletedDate], [CreatedAt], [UpdatedAt]) VALUES (82, 7, N'Provision amount of 3.5 lacs to be checked', NULL, N'Manual', N'Open', N'Normal', CAST(N'2026-12-08' AS Date), NULL, NULL, NULL, NULL, CAST(N'2026-12-01T11:16:06.0000000' AS DateTime2), CAST(N'2026-12-01T11:16:06.0000000' AS DateTime2))
+GO
+INSERT [dbo].[ActionItems] ([ActionItemId], [ProjectId], [Title], [Description], [Source], [Status], [Priority], [DueDate], [PeriodMonth], [InvoiceTrackingId], [RecurringActionId], [CompletedDate], [CreatedAt], [UpdatedAt]) VALUES (83, 6, N'+ve WIP of 36 lacs', NULL, N'Manual', N'Open', N'Normal', CAST(N'2026-12-14' AS Date), NULL, NULL, NULL, NULL, CAST(N'2026-12-07T11:06:32.0000000' AS DateTime2), CAST(N'2026-12-07T11:06:32.0000000' AS DateTime2))
+GO
+INSERT [dbo].[ActionItems] ([ActionItemId], [ProjectId], [Title], [Description], [Source], [Status], [Priority], [DueDate], [PeriodMonth], [InvoiceTrackingId], [RecurringActionId], [CompletedDate], [CreatedAt], [UpdatedAt]) VALUES (84, 12, N'Excess revenue and 0 NSR hours', NULL, N'Manual', N'Open', N'Normal', CAST(N'2026-12-14' AS Date), NULL, NULL, NULL, NULL, CAST(N'2026-12-07T11:10:09.0000000' AS DateTime2), CAST(N'2026-12-07T11:10:09.0000000' AS DateTime2))
+GO
+SET IDENTITY_INSERT [dbo].[ActionItems] OFF
+GO
+SET IDENTITY_INSERT [dbo].[ActionItemUpdates] ON 
+GO
+INSERT [dbo].[ActionItemUpdates] ([UpdateId], [ActionItemId], [UpdateDate], [UpdateText], [CreatedAt]) VALUES (1, 15, CAST(N'2026-11-03' AS Date), N'Awaiting ATB approval', CAST(N'2026-11-03T11:04:05.0000000' AS DateTime2))
+GO
+INSERT [dbo].[ActionItemUpdates] ([UpdateId], [ActionItemId], [UpdateDate], [UpdateText], [CreatedAt]) VALUES (2, 16, CAST(N'2026-11-03' AS Date), N'Awaiting ATB approval', CAST(N'2026-11-03T11:04:30.0000000' AS DateTime2))
+GO
+INSERT [dbo].[ActionItemUpdates] ([UpdateId], [ActionItemId], [UpdateDate], [UpdateText], [CreatedAt]) VALUES (3, 49, CAST(N'2026-11-03' AS Date), N'On hold', CAST(N'2026-11-03T11:05:24.0000000' AS DateTime2))
+GO
+INSERT [dbo].[ActionItemUpdates] ([UpdateId], [ActionItemId], [UpdateDate], [UpdateText], [CreatedAt]) VALUES (4, 14, CAST(N'2026-11-03' AS Date), N'On hold due to DSALLP clearances', CAST(N'2026-11-03T11:05:48.0000000' AS DateTime2))
+GO
+INSERT [dbo].[ActionItemUpdates] ([UpdateId], [ActionItemId], [UpdateDate], [UpdateText], [CreatedAt]) VALUES (5, 10, CAST(N'2026-11-03' AS Date), N'Confirmation pending', CAST(N'2026-11-03T11:06:24.0000000' AS DateTime2))
+GO
+INSERT [dbo].[ActionItemUpdates] ([UpdateId], [ActionItemId], [UpdateDate], [UpdateText], [CreatedAt]) VALUES (6, 18, CAST(N'2026-11-03' AS Date), N'ATB approval awaited', CAST(N'2026-11-03T11:09:08.0000000' AS DateTime2))
+GO
+INSERT [dbo].[ActionItemUpdates] ([UpdateId], [ActionItemId], [UpdateDate], [UpdateText], [CreatedAt]) VALUES (7, 17, CAST(N'2026-11-03' AS Date), N'ATB approval awaited', CAST(N'2026-11-03T11:09:14.0000000' AS DateTime2))
+GO
+INSERT [dbo].[ActionItemUpdates] ([UpdateId], [ActionItemId], [UpdateDate], [UpdateText], [CreatedAt]) VALUES (8, 43, CAST(N'2026-11-03' AS Date), N'Invoice raised centrally', CAST(N'2026-11-03T11:15:29.0000000' AS DateTime2))
+GO
+INSERT [dbo].[ActionItemUpdates] ([UpdateId], [ActionItemId], [UpdateDate], [UpdateText], [CreatedAt]) VALUES (9, 7, CAST(N'2026-11-03' AS Date), N'Invoiced will be raised in couple of days', CAST(N'2026-11-03T11:19:23.0000000' AS DateTime2))
+GO
+INSERT [dbo].[ActionItemUpdates] ([UpdateId], [ActionItemId], [UpdateDate], [UpdateText], [CreatedAt]) VALUES (10, 19, CAST(N'2026-11-03' AS Date), N'Invoice to be raised from August. WBS code is not issued and Shreya to followup', CAST(N'2026-11-03T11:20:38.0000000' AS DateTime2))
+GO
+INSERT [dbo].[ActionItemUpdates] ([UpdateId], [ActionItemId], [UpdateDate], [UpdateText], [CreatedAt]) VALUES (11, 6, CAST(N'2026-11-03' AS Date), N'Awaiting ATB approval', CAST(N'2026-11-03T11:21:09.0000000' AS DateTime2))
+GO
+INSERT [dbo].[ActionItemUpdates] ([UpdateId], [ActionItemId], [UpdateDate], [UpdateText], [CreatedAt]) VALUES (12, 20, CAST(N'2026-11-03' AS Date), N'Raised and released to customer', CAST(N'2026-11-03T11:23:09.0000000' AS DateTime2))
+GO
+INSERT [dbo].[ActionItemUpdates] ([UpdateId], [ActionItemId], [UpdateDate], [UpdateText], [CreatedAt]) VALUES (13, 40, CAST(N'2026-11-16' AS Date), N'Mehul to check for 1.6 lakhs WIP', CAST(N'2026-11-16T11:04:53.0000000' AS DateTime2))
+GO
+INSERT [dbo].[ActionItemUpdates] ([UpdateId], [ActionItemId], [UpdateDate], [UpdateText], [CreatedAt]) VALUES (15, 78, CAST(N'2026-12-07' AS Date), N'ATB received. Invoice to be raised', CAST(N'2026-12-07T11:09:10.0000000' AS DateTime2))
+GO
+INSERT [dbo].[ActionItemUpdates] ([UpdateId], [ActionItemId], [UpdateDate], [UpdateText], [CreatedAt]) VALUES (16, 79, CAST(N'2026-12-07' AS Date), N'ATB received. Invoice to be raised', CAST(N'2026-12-07T11:09:26.0000000' AS DateTime2))
+GO
+SET IDENTITY_INSERT [dbo].[ActionItemUpdates] OFF
+GO
+SET IDENTITY_INSERT [dbo].[AuditLog] ON 
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (1, N'Person', 1, N'Create', N'Sudarshan Cheripalli (Partner)', N'racsaxena', CAST(N'2026-10-12T12:34:02.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (2, N'Person', 2, N'Create', N'Satyen Makhija (Partner)', N'racsaxena', CAST(N'2026-10-12T12:34:16.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (3, N'Person', 3, N'Create', N'RAGHU AVUTAPALLI (Partner)', N'racsaxena', CAST(N'2026-10-12T12:34:21.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (4, N'Person', 4, N'Create', N'KUMAR PRANAV (Partner)', N'racsaxena', CAST(N'2026-10-12T12:34:30.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (5, N'Person', 5, N'Create', N'MEHUL PITHADIYA (Director)', N'racsaxena', CAST(N'2026-10-12T12:34:44.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (6, N'Person', 6, N'Create', N'RAKESH MOPURI (Director)', N'racsaxena', CAST(N'2026-10-12T12:34:49.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (7, N'Person', 7, N'Create', N'PRAMOD MOOLACHERY (Director)', N'racsaxena', CAST(N'2026-10-12T12:34:55.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (8, N'Person', 8, N'Create', N'TANUSHREE GURUPRASAD (Manager)', N'racsaxena', CAST(N'2026-10-12T12:35:07.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (9, N'Person', 9, N'Create', N'MEHUL PITHADIYA (Manager)', N'racsaxena', CAST(N'2026-10-12T12:35:13.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (10, N'Person', 10, N'Create', N'RAKESH MOPURI (Manager)', N'racsaxena', CAST(N'2026-10-12T12:35:20.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (11, N'Person', 11, N'Create', N'MANGESH DESHPANDE (Manager)', N'racsaxena', CAST(N'2026-10-12T12:35:25.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (12, N'Person', 12, N'Create', N'SHREYA GUPTA (Manager)', N'racsaxena', CAST(N'2026-10-12T12:35:32.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (13, N'Person', 13, N'Create', N'RICHA SHARMA (Manager)', N'racsaxena', CAST(N'2026-10-12T12:35:41.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (14, N'Person', 14, N'Create', N'Rachit Saxena (Manager)', N'racsaxena', CAST(N'2026-10-12T12:36:26.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (15, N'Client', 1, N'Create', N'AB INBEV GCC SERVICES INDIA PRIVATE LIMITED', N'racsaxena', CAST(N'2026-10-12T12:45:12.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (16, N'Project', 1, N'Create', N'ABI00290-01-01 (Direct)', N'racsaxena', CAST(N'2026-10-12T12:45:13.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (17, N'InvoiceTracking', 1, N'Update', N'2026-10: Pending → Raised', N'racsaxena', CAST(N'2026-10-12T12:45:25.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (18, N'ActionItem', 2, N'Create', N'Invoice to be raised', N'racsaxena', CAST(N'2026-10-12T12:45:57.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (19, N'ActionItem', 2, N'Status', N'Done', N'racsaxena', CAST(N'2026-10-12T13:13:25.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (20, N'Client', 2, N'Create', N'ASTRAZENECA UK LIMITED', N'racsaxena', CAST(N'2026-10-12T13:42:06.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (21, N'Project', 2, N'Create', N'AST02378-01-01 (Direct)', N'racsaxena', CAST(N'2026-10-12T13:42:06.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (22, N'Project', 2, N'Close', NULL, N'racsaxena', CAST(N'2026-10-12T13:42:12.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (23, N'Client', 3, N'Create', N'SOBEYS INC.  SOBEYS INC.', N'racsaxena', CAST(N'2026-10-12T13:44:38.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (24, N'Project', 3, N'Create', N'CAN12567-01-01 (Direct)', N'racsaxena', CAST(N'2026-10-12T13:44:38.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (25, N'Client', 4, N'Create', N'CARGILL BUSINESS SERVICES INDIA PRIVATE', N'racsaxena', CAST(N'2026-10-12T13:45:17.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (26, N'Project', 4, N'Create', N'CARX1635-01-02 (Direct)', N'racsaxena', CAST(N'2026-10-12T13:45:17.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (27, N'Client', 5, N'Create', N'Mercedes-Benz Group AG', N'racsaxena', CAST(N'2026-10-12T13:46:27.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (28, N'Project', 5, N'Create', N'DAIX1632-01-01 (Direct)', N'racsaxena', CAST(N'2026-10-12T13:46:27.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (29, N'Client', 6, N'Create', N'DEUTSCHE INDIA PRIVATE LIMITED', N'racsaxena', CAST(N'2026-10-12T13:47:22.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (30, N'Project', 6, N'Create', N'DEU03153-01-02 (Central)', N'racsaxena', CAST(N'2026-10-12T13:47:22.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (31, N'Client', 7, N'Create', N'Eli Lilly Services India Private Li', N'racsaxena', CAST(N'2026-10-12T13:48:19.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (32, N'Project', 7, N'Create', N'ELI01411-01-01 (Central)', N'racsaxena', CAST(N'2026-10-12T13:48:19.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (33, N'Project', 7, N'Update', N'ELI01411-01-01', N'racsaxena', CAST(N'2026-10-12T13:49:09.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (34, N'Project', 8, N'Create', N'ELIX0299-01-01 (Central)', N'racsaxena', CAST(N'2026-10-12T13:50:03.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (35, N'Client', 8, N'Create', N'Isuzu Motors India Private Limited', N'racsaxena', CAST(N'2026-10-12T13:50:41.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (36, N'Project', 9, N'Create', N'ISUX0068-01-01 (Direct)', N'racsaxena', CAST(N'2026-10-12T13:50:41.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (37, N'Client', 9, N'Create', N'MANKIND PHARMA LIMITED', N'racsaxena', CAST(N'2026-10-12T13:51:41.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (38, N'Project', 10, N'Create', N'MAN03284-01-01 (Direct)', N'racsaxena', CAST(N'2026-10-12T13:51:41.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (39, N'Client', 10, N'Create', N'NOVATEUR ELECTRICAL AND DIGITAL SYSTEMS TEMS PRIVATE LIMITED', N'racsaxena', CAST(N'2026-10-12T13:52:22.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (40, N'Project', 11, N'Create', N'NOV02963-01-01 (Direct)', N'racsaxena', CAST(N'2026-10-12T13:52:22.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (41, N'Client', 11, N'Create', N'PANASONIC LIFE SOLUTIONS INDIA PRIVATE LIMITED', N'racsaxena', CAST(N'2026-10-12T13:53:48.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (42, N'Project', 12, N'Create', N'PAN03186-01-01 (Direct)', N'racsaxena', CAST(N'2026-10-12T13:53:48.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (43, N'Client', 12, N'Create', N'SHELL INDIA MARKETS PRIVATE LIMITED', N'racsaxena', CAST(N'2026-10-12T13:54:32.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (44, N'Project', 13, N'Create', N'SHE02320-01-01 (Central)', N'racsaxena', CAST(N'2026-10-12T13:54:33.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (45, N'Client', 13, N'Create', N'DELOITTE SHARED SERVICES INDIA LLP', N'racsaxena', CAST(N'2026-10-12T13:55:19.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (46, N'Project', 14, N'Create', N'XYZ24353-01-01 (Central)', N'racsaxena', CAST(N'2026-10-12T13:55:19.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (47, N'Project', 15, N'Create', N'XYZX4534-01-01 (Central)', N'racsaxena', CAST(N'2026-10-12T13:55:51.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (48, N'Client', 14, N'Create', N'LENDLEASE MANAGEMENT SERVICES LIMIT', N'racsaxena', CAST(N'2026-10-12T13:56:40.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (49, N'Project', 16, N'Create', N'LEN01055-01-03 (Direct)', N'racsaxena', CAST(N'2026-10-12T13:56:40.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (50, N'Project', 17, N'Create', N'NOV03337-01-01 (Direct)', N'racsaxena', CAST(N'2026-10-12T13:57:18.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (51, N'Project', 18, N'Create', N'XYZX4535-01-01 (Central)', N'racsaxena', CAST(N'2026-10-12T13:58:11.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (52, N'Project', 17, N'Update', N'NOV03337-01-01', N'racsaxena', CAST(N'2026-10-12T13:58:43.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (53, N'Project', 19, N'Create', N'SHEX0540-01-01 (Direct)', N'racsaxena', CAST(N'2026-10-12T14:01:35.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (54, N'Client', 15, N'Create', N'MERCEDES-BENZ RESEARCH AND DEVELOPMENT I  MERCEDES-BENZ R&D INDIA PRIVAT', N'racsaxena', CAST(N'2026-10-12T14:02:21.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (55, N'Project', 20, N'Create', N'MER05106-01-01 (Direct)', N'racsaxena', CAST(N'2026-10-12T14:02:21.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (56, N'Client', 16, N'Create', N'HEALTH CARE SERVICE CORPORATION  HEALTH CARE SERVICE CORPORATIO', N'racsaxena', CAST(N'2026-10-12T14:03:03.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (57, N'Project', 21, N'Create', N'USA27037-01-01 (Direct)', N'racsaxena', CAST(N'2026-10-12T14:03:03.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (58, N'Project', 22, N'Create', N'USA27037-01-02 (Direct)', N'racsaxena', CAST(N'2026-10-12T14:03:29.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (59, N'Client', 17, N'Create', N'ABB INFORMATION SYSTEMS AG', N'racsaxena', CAST(N'2026-10-12T14:04:25.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (60, N'Project', 23, N'Create', N'ABB02675-01-01 (Direct)', N'racsaxena', CAST(N'2026-10-12T14:04:25.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (61, N'Project', 22, N'Update', N'USA27037-01-02', N'racsaxena', CAST(N'2026-10-12T14:04:45.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (62, N'Project', 24, N'Create', N'ABB02675-01-02 (Direct)', N'racsaxena', CAST(N'2026-10-12T14:05:22.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (63, N'Client', 18, N'Create', N'Lucid Motors - Loan staff', N'racsaxena', CAST(N'2026-10-12T14:06:00.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (64, N'Project', 25, N'Create', N'LUC00536-01 (Direct)', N'racsaxena', CAST(N'2026-10-12T14:06:00.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (65, N'ActionItem', 15, N'Status', N'Done', N'racsaxena', CAST(N'2026-10-12T14:14:46.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (66, N'ActionItem', 15, N'Status', N'Open', N'racsaxena', CAST(N'2026-10-12T14:14:49.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (67, N'InvoiceTracking', 1, N'Update', N'2026-10: Raised → Pending', N'racsaxena', CAST(N'2026-10-26T13:16:13.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (68, N'InvoiceTracking', 1, N'Update', N'2026-10: Pending → Raised', N'racsaxena', CAST(N'2026-10-26T13:30:03.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (69, N'InvoiceTracking', 16, N'Update', N'2026-10: Pending → Raised', N'racsaxena', CAST(N'2026-10-26T13:30:06.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (70, N'InvoiceTracking', 17, N'Update', N'2026-10: Pending → Raised', N'racsaxena', CAST(N'2026-10-26T13:30:07.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (71, N'InvoiceTracking', 4, N'Update', N'2026-10: Pending → Raised', N'racsaxena', CAST(N'2026-10-26T13:30:08.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (72, N'ActionItem', 18, N'Status', N'Open', N'racsaxena', CAST(N'2026-10-26T13:34:41.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (73, N'ActionItem', 17, N'Status', N'Open', N'racsaxena', CAST(N'2026-10-26T13:34:43.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (74, N'ActionItem', 5, N'Status', N'Open', N'racsaxena', CAST(N'2026-10-26T13:34:48.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (75, N'ActionItem', 20, N'Status', N'Open', N'racsaxena', CAST(N'2026-10-26T13:34:52.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (76, N'ActionItem', 39, N'Create', N'Code closure to be done', N'racsaxena', CAST(N'2026-10-26T13:39:19.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (77, N'ActionItem', 40, N'Create', N'Additional WIP to be addressed', N'racsaxena', CAST(N'2026-10-26T13:39:45.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (78, N'ActionItem', 41, N'Create', N'Timesheet modification request pending', N'racsaxena', CAST(N'2026-10-26T13:40:14.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (79, N'ActionItem', 42, N'Create', N'ATB approval pending for Sep', N'racsaxena', CAST(N'2026-10-26T13:40:46.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (80, N'ActionItem', 43, N'Create', N'Followup for Invoice', N'racsaxena', CAST(N'2026-10-26T13:41:40.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (81, N'ActionItem', 44, N'Create', N'Following up with COG and Finsight team for Debtors and pending WIP', N'racsaxena', CAST(N'2026-10-26T13:43:05.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (82, N'ActionItem', 44, N'Update', N'Follow up with COG and Finsight team for Debtors and pending WIP', N'racsaxena', CAST(N'2026-10-26T13:43:16.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (83, N'ActionItem', 45, N'Create', N'Followup for previous invoice', N'racsaxena', CAST(N'2026-10-26T13:45:34.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (84, N'ActionItem', 46, N'Create', N'Raise invoice - Sep 2026', N'racsaxena', CAST(N'2026-10-26T13:46:27.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (85, N'ActionItem', 47, N'Create', N'Total NSR to be validated', N'racsaxena', CAST(N'2026-10-26T13:48:09.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (86, N'Client', 19, N'Create', N'DELOITTE GLOBAL SERVICES LIMITED', N'racsaxena', CAST(N'2026-10-26T13:51:11.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (87, N'Project', 26, N'Create', N'USA20982-01-01 (Direct)', N'racsaxena', CAST(N'2026-10-26T13:51:11.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (88, N'Project', 26, N'Close', NULL, N'racsaxena', CAST(N'2026-10-26T13:56:55.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (89, N'ActionItem', 49, N'Create', N'Raise invoice – Sep 2026', N'racsaxena', CAST(N'2026-10-26T13:59:22.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (90, N'ActionItem', 50, N'Create', N'0 NSR to be validated', N'racsaxena', CAST(N'2026-10-26T14:01:14.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (91, N'ActionItem', 50, N'Status', N'Done', N'racsaxena', CAST(N'2026-10-26T14:01:16.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (92, N'GeneralActionItem', 1, N'Create', N'GTM Deck', N'racsaxena', CAST(N'2026-10-26T17:41:20.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (93, N'Person', 5, N'Update', N'Mehul Pithadiya (Director)', N'racsaxena', CAST(N'2026-10-26T17:43:05.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (94, N'Person', 9, N'Update', N'Mehul Pithadiya (Manager)', N'racsaxena', CAST(N'2026-10-26T17:43:19.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (95, N'Person', 6, N'Update', N'Rakesh Mopuri (Director)', N'racsaxena', CAST(N'2026-10-26T17:44:08.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (96, N'Person', 11, N'Update', N'Mangesh Deshpande (Manager)', N'racsaxena', CAST(N'2026-10-26T17:44:21.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (97, N'Person', 10, N'Update', N'Rakesh Mopuri (Manager)', N'racsaxena', CAST(N'2026-10-26T17:44:29.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (98, N'Person', 13, N'Update', N'Richa Sharma (Manager)', N'racsaxena', CAST(N'2026-10-26T17:44:36.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (99, N'Person', 12, N'Update', N'Shreya Gupta (Manager)', N'racsaxena', CAST(N'2026-10-26T17:44:46.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (100, N'Person', 8, N'Update', N'Tanushree Guruprasad (Manager)', N'racsaxena', CAST(N'2026-10-26T17:45:03.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (101, N'Person', 4, N'Update', N'Kumar Pranav (Partner)', N'racsaxena', CAST(N'2026-10-26T17:45:15.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (102, N'Person', 3, N'Update', N'Raghu Avutapalli (Partner)', N'racsaxena', CAST(N'2026-10-26T17:45:31.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (103, N'Person', 7, N'Update', N'Pramod Moolachery (Director)', N'racsaxena', CAST(N'2026-10-26T17:45:48.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (104, N'ActionItem', 17, N'Update', N'Raise invoice – Oct 2026', N'racsaxena', CAST(N'2026-10-26T17:55:22.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (105, N'ActionItem', 18, N'Update', N'Raise invoice – Oct 2026', N'racsaxena', CAST(N'2026-10-26T17:55:29.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (106, N'ActionItem', 49, N'Update', N'Raise invoice – Sep 2026', N'racsaxena', CAST(N'2026-10-26T18:00:09.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (107, N'ActionItem', 46, N'Update', N'Raise invoice - Sep 2026', N'racsaxena', CAST(N'2026-10-26T18:00:35.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (108, N'GeneralUpdate', 1, N'Create', N'test update', N'racsaxena', CAST(N'2026-10-26T18:01:31.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (109, N'ActionItem', 4, N'Status', N'Cancelled', N'racsaxena', CAST(N'2026-10-26T18:12:59.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (110, N'GeneralActionItem', 1, N'Progress', N'Deck shared with Mangesh for review. BPM case studies requested.', N'racsaxena', CAST(N'2026-10-26T19:05:10.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (111, N'ActionItem', 68, N'Create', N'Debtors pending to be addressed', N'racsaxena', CAST(N'2026-10-26T19:09:54.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (112, N'ActionItem', 69, N'Create', N'Followup for Invoicing', N'racsaxena', CAST(N'2026-11-03T11:03:42.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (113, N'ActionItem', 15, N'Progress', N'Awaiting ATB approval', N'racsaxena', CAST(N'2026-11-03T11:04:05.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (114, N'ActionItem', 15, N'Status', N'InProgress', N'racsaxena', CAST(N'2026-11-03T11:04:08.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (115, N'ActionItem', 16, N'Progress', N'Awaiting ATB approval', N'racsaxena', CAST(N'2026-11-03T11:04:30.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (116, N'ActionItem', 16, N'Status', N'InProgress', N'racsaxena', CAST(N'2026-11-03T11:04:32.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (117, N'ActionItem', 49, N'Progress', N'On hold', N'racsaxena', CAST(N'2026-11-03T11:05:24.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (118, N'ActionItem', 14, N'Progress', N'On hold due to DSALLP clearances', N'racsaxena', CAST(N'2026-11-03T11:05:48.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (119, N'ActionItem', 46, N'Status', N'Done', N'racsaxena', CAST(N'2026-11-03T11:06:10.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (120, N'ActionItem', 10, N'Progress', N'Confirmation pending', N'racsaxena', CAST(N'2026-11-03T11:06:24.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (121, N'ActionItem', 10, N'Status', N'InProgress', N'racsaxena', CAST(N'2026-11-03T11:06:26.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (122, N'ActionItem', 8, N'Status', N'Done', N'racsaxena', CAST(N'2026-11-03T11:08:52.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (123, N'ActionItem', 18, N'Progress', N'ATB approval awaited', N'racsaxena', CAST(N'2026-11-03T11:09:08.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (124, N'ActionItem', 17, N'Progress', N'ATB approval awaited', N'racsaxena', CAST(N'2026-11-03T11:09:14.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (125, N'ActionItem', 45, N'Status', N'Done', N'racsaxena', CAST(N'2026-11-03T11:12:14.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (126, N'ActionItem', 9, N'Status', N'Done', N'racsaxena', CAST(N'2026-11-03T11:12:18.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (127, N'ActionItem', 70, N'Create', N'Last 2 invoices to be raised in November', N'racsaxena', CAST(N'2026-11-03T11:12:46.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (128, N'ActionItem', 12, N'Status', N'Done', N'racsaxena', CAST(N'2026-11-03T11:12:48.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (129, N'ActionItem', 47, N'Status', N'Done', N'racsaxena', CAST(N'2026-11-03T11:12:49.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (130, N'ActionItem', 5, N'Status', N'Cancelled', N'racsaxena', CAST(N'2026-11-03T11:13:36.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (131, N'ActionItem', 43, N'Progress', N'Invoice raised centrally', N'racsaxena', CAST(N'2026-11-03T11:15:29.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (132, N'ActionItem', 71, N'Create', N'-ve WIP to be addressed and utilized', N'racsaxena', CAST(N'2026-11-03T11:17:23.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (133, N'GeneralUpdate', 1, N'Create', N'Timesheet for october shared', N'racsaxena', CAST(N'2026-11-03T11:17:47.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (134, N'ActionItem', 43, N'Status', N'Done', N'racsaxena', CAST(N'2026-11-03T11:17:49.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (135, N'ActionItem', 44, N'Status', N'Done', N'racsaxena', CAST(N'2026-11-03T11:18:07.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (136, N'ActionItem', 72, N'Create', N'0 NSR hours to be addressed', N'racsaxena', CAST(N'2026-11-03T11:18:56.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (137, N'ActionItem', 7, N'Progress', N'Invoiced will be raised in couple of days', N'racsaxena', CAST(N'2026-11-03T11:19:23.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (138, N'ActionItem', 19, N'Progress', N'Invoice to be raised from August. WBS code is not issued and Shreya to followup', N'racsaxena', CAST(N'2026-11-03T11:20:38.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (139, N'ActionItem', 42, N'Status', N'Done', N'racsaxena', CAST(N'2026-11-03T11:20:58.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (140, N'ActionItem', 6, N'Progress', N'Awaiting ATB approval', N'racsaxena', CAST(N'2026-11-03T11:21:09.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (141, N'ActionItem', 20, N'Progress', N'Raised and released to customer', N'racsaxena', CAST(N'2026-11-03T11:23:09.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (142, N'ActionItem', 20, N'Status', N'Done', N'racsaxena', CAST(N'2026-11-03T11:23:11.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (143, N'GeneralActionItem', 1, N'Status', N'InProgress', N'racsaxena', CAST(N'2026-11-03T11:25:19.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (144, N'Client', 20, N'Create', N'Carrier Global Corporation', N'racsaxena', CAST(N'2026-11-16T06:14:16.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (145, N'Project', 27, N'Create', N'CAR08879-01-01-01-1000 (Direct)', N'racsaxena', CAST(N'2026-11-16T06:14:16.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (146, N'Client', 21, N'Create', N'Dell Inc', N'racsaxena', CAST(N'2026-11-16T06:17:49.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (147, N'Project', 28, N'Create', N'DEL36844-01-01 (Direct)', N'racsaxena', CAST(N'2026-11-16T06:17:49.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (148, N'GeneralActionItem', 1, N'Progress', N'Shared the updated deck with Mehul and Mangesh', N'racsaxena', CAST(N'2026-11-16T06:19:17.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (149, N'ActionItem', 17, N'Status', N'Done', N'racsaxena', CAST(N'2026-11-16T11:04:08.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (150, N'ActionItem', 18, N'Status', N'Done', N'racsaxena', CAST(N'2026-11-16T11:04:14.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (151, N'ActionItem', 40, N'Progress', N'Mehul to check for 1.6 lakhs WIP', N'racsaxena', CAST(N'2026-11-16T11:04:53.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (152, N'ActionItem', 7, N'Status', N'Done', N'racsaxena', CAST(N'2026-11-16T11:05:38.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (153, N'ActionItem', 41, N'Update', N'Timesheet modification request pending', N'racsaxena', CAST(N'2026-11-16T11:09:34.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (154, N'ActionItem', 73, N'Create', N'ATB approval pending', N'racsaxena', CAST(N'2026-11-16T11:10:46.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (155, N'ActionItem', 74, N'Create', N'Check budget consumption', N'racsaxena', CAST(N'2026-11-16T11:11:44.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (156, N'ActionItem', 71, N'Update', N'-ve WIP to be addressed and utilized', N'racsaxena', CAST(N'2026-11-16T11:12:23.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (157, N'ActionItem', 72, N'Update', N'0 NSR hours to be addressed', N'racsaxena', CAST(N'2026-11-16T11:13:32.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (158, N'ActionItem', 19, N'Status', N'Done', N'racsaxena', CAST(N'2026-11-16T11:16:48.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (159, N'ActionItem', 19, N'Status', N'Open', N'racsaxena', CAST(N'2026-11-16T11:17:00.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (160, N'ActionItem', 6, N'Status', N'Done', N'racsaxena', CAST(N'2026-11-16T11:17:14.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (161, N'GeneralActionItem', 1, N'Status', N'Done', N'racsaxena', CAST(N'2026-11-16T11:18:12.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (162, N'ActionItem', 75, N'Create', N'Invoice for November', N'racsaxena', CAST(N'2026-11-30T11:03:23.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (163, N'ActionItem', 75, N'Status', N'Done', N'racsaxena', CAST(N'2026-11-30T11:03:26.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (164, N'ActionItem', 76, N'Create', N'Nov month Invoice to be raised', N'racsaxena', CAST(N'2026-11-30T11:03:48.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (165, N'ActionItem', 77, N'Create', N'Nov month Invoice to be raised', N'racsaxena', CAST(N'2026-11-30T11:03:54.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (166, N'ActionItem', 40, N'Update', N'Additional WIP to be addressed', N'racsaxena', CAST(N'2026-11-30T11:04:33.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (167, N'ActionItem', 39, N'Update', N'Code closure to be done', N'racsaxena', CAST(N'2026-11-30T11:04:51.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (168, N'ActionItem', 15, N'Status', N'Done', N'racsaxena', CAST(N'2026-12-01T11:04:36.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (169, N'ActionItem', 78, N'Create', N'Invoice for Nov 26', N'racsaxena', CAST(N'2026-12-01T11:04:54.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (170, N'ActionItem', 16, N'Status', N'Done', N'racsaxena', CAST(N'2026-12-01T11:05:06.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (171, N'ActionItem', 79, N'Create', N'Invoice for Nov 26', N'racsaxena', CAST(N'2026-12-01T11:05:16.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (172, N'ActionItem', 49, N'Status', N'Done', N'racsaxena', CAST(N'2026-12-01T11:05:27.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (173, N'ActionItem', 14, N'Status', N'Done', N'racsaxena', CAST(N'2026-12-01T11:05:29.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (174, N'ActionItem', 80, N'Create', N'Invoice for Nov 26', N'racsaxena', CAST(N'2026-12-01T11:05:38.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (175, N'ActionItem', 10, N'Status', N'Done', N'racsaxena', CAST(N'2026-12-01T11:05:49.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (176, N'GeneralUpdate', 2, N'Create', N'Engagement concluded. No action pending', N'racsaxena', CAST(N'2026-12-01T11:06:01.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (177, N'GeneralUpdate', 3, N'Create', N'Invoice released for November', N'racsaxena', CAST(N'2026-12-01T11:06:59.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (178, N'ActionItem', 11, N'Status', N'Done', N'racsaxena', CAST(N'2026-12-01T11:09:29.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (179, N'ActionItem', 13, N'Status', N'Done', N'racsaxena', CAST(N'2026-12-01T11:09:43.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (180, N'ActionItem', 70, N'Status', N'Done', N'racsaxena', CAST(N'2026-12-01T11:13:20.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (181, N'ActionItem', 81, N'Create', N'Followup for pending invoice clearance', N'racsaxena', CAST(N'2026-12-01T11:14:04.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (182, N'ActionItem', 82, N'Create', N'Provision amount of 3.5 lacs to be checked', N'racsaxena', CAST(N'2026-12-01T11:16:06.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (183, N'GeneralUpdate', 4, N'Create', N'Invoice raised for November', N'racsaxena', CAST(N'2026-12-01T11:16:37.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (184, N'ActionItem', 83, N'Create', N'+ve WIP of 36 lacs', N'racsaxena', CAST(N'2026-12-07T11:06:33.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (185, N'ActionItem', 78, N'Progress', N'a', N'racsaxena', CAST(N'2026-12-07T11:08:58.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (186, N'ActionItem', 78, N'Progress', N'ATB received. Invoice to be raised', N'racsaxena', CAST(N'2026-12-07T11:09:10.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (187, N'ActionItem', 79, N'Progress', N'ATB received. Invoice to be raised', N'racsaxena', CAST(N'2026-12-07T11:09:26.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (188, N'ActionItem', 80, N'Status', N'InProgress', N'racsaxena', CAST(N'2026-12-07T11:09:41.0000000' AS DateTime2))
+GO
+INSERT [dbo].[AuditLog] ([AuditId], [EntityName], [EntityId], [Action], [Details], [ChangedBy], [ChangedAt]) VALUES (189, N'ActionItem', 84, N'Create', N'Excess revenue and 0 NSR hours', N'racsaxena', CAST(N'2026-12-07T11:10:09.0000000' AS DateTime2))
+GO
+SET IDENTITY_INSERT [dbo].[AuditLog] OFF
+GO
+SET IDENTITY_INSERT [dbo].[Clients] ON 
+GO
+INSERT [dbo].[Clients] ([ClientId], [Name], [IsActive], [CreatedAt]) VALUES (1, N'AB INBEV GCC SERVICES INDIA PRIVATE LIMITED', 1, CAST(N'2026-10-12T12:45:12.0000000' AS DateTime2))
+GO
+INSERT [dbo].[Clients] ([ClientId], [Name], [IsActive], [CreatedAt]) VALUES (2, N'ASTRAZENECA UK LIMITED', 1, CAST(N'2026-10-12T13:42:06.0000000' AS DateTime2))
+GO
+INSERT [dbo].[Clients] ([ClientId], [Name], [IsActive], [CreatedAt]) VALUES (3, N'SOBEYS INC.  SOBEYS INC.', 1, CAST(N'2026-10-12T13:44:38.0000000' AS DateTime2))
+GO
+INSERT [dbo].[Clients] ([ClientId], [Name], [IsActive], [CreatedAt]) VALUES (4, N'CARGILL BUSINESS SERVICES INDIA PRIVATE', 1, CAST(N'2026-10-12T13:45:17.0000000' AS DateTime2))
+GO
+INSERT [dbo].[Clients] ([ClientId], [Name], [IsActive], [CreatedAt]) VALUES (5, N'Mercedes-Benz Group AG', 1, CAST(N'2026-10-12T13:46:27.0000000' AS DateTime2))
+GO
+INSERT [dbo].[Clients] ([ClientId], [Name], [IsActive], [CreatedAt]) VALUES (6, N'DEUTSCHE INDIA PRIVATE LIMITED', 1, CAST(N'2026-10-12T13:47:22.0000000' AS DateTime2))
+GO
+INSERT [dbo].[Clients] ([ClientId], [Name], [IsActive], [CreatedAt]) VALUES (7, N'Eli Lilly Services India Private Li', 1, CAST(N'2026-10-12T13:48:19.0000000' AS DateTime2))
+GO
+INSERT [dbo].[Clients] ([ClientId], [Name], [IsActive], [CreatedAt]) VALUES (8, N'Isuzu Motors India Private Limited', 1, CAST(N'2026-10-12T13:50:41.0000000' AS DateTime2))
+GO
+INSERT [dbo].[Clients] ([ClientId], [Name], [IsActive], [CreatedAt]) VALUES (9, N'MANKIND PHARMA LIMITED', 1, CAST(N'2026-10-12T13:51:41.0000000' AS DateTime2))
+GO
+INSERT [dbo].[Clients] ([ClientId], [Name], [IsActive], [CreatedAt]) VALUES (10, N'NOVATEUR ELECTRICAL AND DIGITAL SYSTEMS TEMS PRIVATE LIMITED', 1, CAST(N'2026-10-12T13:52:22.0000000' AS DateTime2))
+GO
+INSERT [dbo].[Clients] ([ClientId], [Name], [IsActive], [CreatedAt]) VALUES (11, N'PANASONIC LIFE SOLUTIONS INDIA PRIVATE LIMITED', 1, CAST(N'2026-10-12T13:53:48.0000000' AS DateTime2))
+GO
+INSERT [dbo].[Clients] ([ClientId], [Name], [IsActive], [CreatedAt]) VALUES (12, N'SHELL INDIA MARKETS PRIVATE LIMITED', 1, CAST(N'2026-10-12T13:54:32.0000000' AS DateTime2))
+GO
+INSERT [dbo].[Clients] ([ClientId], [Name], [IsActive], [CreatedAt]) VALUES (13, N'DELOITTE SHARED SERVICES INDIA LLP', 1, CAST(N'2026-10-12T13:55:19.0000000' AS DateTime2))
+GO
+INSERT [dbo].[Clients] ([ClientId], [Name], [IsActive], [CreatedAt]) VALUES (14, N'LENDLEASE MANAGEMENT SERVICES LIMIT', 1, CAST(N'2026-10-12T13:56:40.0000000' AS DateTime2))
+GO
+INSERT [dbo].[Clients] ([ClientId], [Name], [IsActive], [CreatedAt]) VALUES (15, N'MERCEDES-BENZ RESEARCH AND DEVELOPMENT I  MERCEDES-BENZ R&D INDIA PRIVAT', 1, CAST(N'2026-10-12T14:02:21.0000000' AS DateTime2))
+GO
+INSERT [dbo].[Clients] ([ClientId], [Name], [IsActive], [CreatedAt]) VALUES (16, N'HEALTH CARE SERVICE CORPORATION  HEALTH CARE SERVICE CORPORATIO', 1, CAST(N'2026-10-12T14:03:03.0000000' AS DateTime2))
+GO
+INSERT [dbo].[Clients] ([ClientId], [Name], [IsActive], [CreatedAt]) VALUES (17, N'ABB INFORMATION SYSTEMS AG', 1, CAST(N'2026-10-12T14:04:25.0000000' AS DateTime2))
+GO
+INSERT [dbo].[Clients] ([ClientId], [Name], [IsActive], [CreatedAt]) VALUES (18, N'Lucid Motors - Loan staff', 1, CAST(N'2026-10-12T14:06:00.0000000' AS DateTime2))
+GO
+INSERT [dbo].[Clients] ([ClientId], [Name], [IsActive], [CreatedAt]) VALUES (19, N'DELOITTE GLOBAL SERVICES LIMITED', 1, CAST(N'2026-10-26T13:51:11.0000000' AS DateTime2))
+GO
+INSERT [dbo].[Clients] ([ClientId], [Name], [IsActive], [CreatedAt]) VALUES (20, N'Carrier Global Corporation', 1, CAST(N'2026-11-16T06:14:16.0000000' AS DateTime2))
+GO
+INSERT [dbo].[Clients] ([ClientId], [Name], [IsActive], [CreatedAt]) VALUES (21, N'Dell Inc', 1, CAST(N'2026-11-16T06:17:49.0000000' AS DateTime2))
+GO
+SET IDENTITY_INSERT [dbo].[Clients] OFF
+GO
+SET IDENTITY_INSERT [dbo].[GeneralActionItems] ON 
+GO
+INSERT [dbo].[GeneralActionItems] ([GeneralActionItemId], [PersonId], [Title], [Description], [Status], [Priority], [DueDate], [CompletedDate], [CreatedAt], [UpdatedAt]) VALUES (1, 14, N'GTM Deck', NULL, N'Done', N'Normal', CAST(N'2026-10-30' AS Date), CAST(N'2026-11-16' AS Date), CAST(N'2026-10-26T17:41:20.0000000' AS DateTime2), CAST(N'2026-11-16T11:18:12.0000000' AS DateTime2))
+GO
+SET IDENTITY_INSERT [dbo].[GeneralActionItems] OFF
+GO
+SET IDENTITY_INSERT [dbo].[GeneralActionItemUpdates] ON 
+GO
+INSERT [dbo].[GeneralActionItemUpdates] ([UpdateId], [GeneralActionItemId], [UpdateDate], [UpdateText], [CreatedAt]) VALUES (1, 1, CAST(N'2026-10-27' AS Date), N'Deck shared with Mangesh for review. BPM case studies requested.', CAST(N'2026-10-26T19:05:10.0000000' AS DateTime2))
+GO
+INSERT [dbo].[GeneralActionItemUpdates] ([UpdateId], [GeneralActionItemId], [UpdateDate], [UpdateText], [CreatedAt]) VALUES (2, 1, CAST(N'2026-11-16' AS Date), N'Shared the updated deck with Mehul and Mangesh', CAST(N'2026-11-16T06:19:17.0000000' AS DateTime2))
+GO
+SET IDENTITY_INSERT [dbo].[GeneralActionItemUpdates] OFF
+GO
+SET IDENTITY_INSERT [dbo].[GeneralUpdates] ON 
+GO
+INSERT [dbo].[GeneralUpdates] ([GeneralUpdateId], [ProjectId], [UpdateText], [CreatedAt]) VALUES (1, 7, N'Timesheet for october shared', CAST(N'2026-11-03T11:17:47.0000000' AS DateTime2))
+GO
+INSERT [dbo].[GeneralUpdates] ([GeneralUpdateId], [ProjectId], [UpdateText], [CreatedAt]) VALUES (2, 12, N'Engagement concluded. No action pending', CAST(N'2026-12-01T11:06:01.0000000' AS DateTime2))
+GO
+INSERT [dbo].[GeneralUpdates] ([GeneralUpdateId], [ProjectId], [UpdateText], [CreatedAt]) VALUES (3, 10, N'Invoice released for November', CAST(N'2026-12-01T11:06:59.0000000' AS DateTime2))
+GO
+INSERT [dbo].[GeneralUpdates] ([GeneralUpdateId], [ProjectId], [UpdateText], [CreatedAt]) VALUES (4, 1, N'Invoice raised for November', CAST(N'2026-12-01T11:16:37.0000000' AS DateTime2))
+GO
+SET IDENTITY_INSERT [dbo].[GeneralUpdates] OFF
+GO
+SET IDENTITY_INSERT [dbo].[InvoiceTracking] ON 
+GO
+INSERT [dbo].[InvoiceTracking] ([InvoiceTrackingId], [ProjectId], [PeriodMonth], [Status], [InvoiceNumber], [InvoiceAmount], [InvoiceDate], [Remarks], [UpdatedAt]) VALUES (1, 1, CAST(N'2026-10-01' AS Date), N'Raised', NULL, NULL, CAST(N'2026-11-03' AS Date), NULL, CAST(N'2026-11-03T11:23:11.0000000' AS DateTime2))
+GO
+INSERT [dbo].[InvoiceTracking] ([InvoiceTrackingId], [ProjectId], [PeriodMonth], [Status], [InvoiceNumber], [InvoiceAmount], [InvoiceDate], [Remarks], [UpdatedAt]) VALUES (2, 2, CAST(N'2026-10-01' AS Date), N'NotRequired', NULL, NULL, NULL, N'Project closed', CAST(N'2026-10-12T13:42:12.0000000' AS DateTime2))
+GO
+INSERT [dbo].[InvoiceTracking] ([InvoiceTrackingId], [ProjectId], [PeriodMonth], [Status], [InvoiceNumber], [InvoiceAmount], [InvoiceDate], [Remarks], [UpdatedAt]) VALUES (3, 3, CAST(N'2026-10-01' AS Date), N'NotRequired', NULL, NULL, NULL, NULL, CAST(N'2026-10-26T18:12:59.0000000' AS DateTime2))
+GO
+INSERT [dbo].[InvoiceTracking] ([InvoiceTrackingId], [ProjectId], [PeriodMonth], [Status], [InvoiceNumber], [InvoiceAmount], [InvoiceDate], [Remarks], [UpdatedAt]) VALUES (4, 4, CAST(N'2026-10-01' AS Date), N'NotRequired', NULL, NULL, NULL, NULL, CAST(N'2026-11-03T11:13:36.0000000' AS DateTime2))
+GO
+INSERT [dbo].[InvoiceTracking] ([InvoiceTrackingId], [ProjectId], [PeriodMonth], [Status], [InvoiceNumber], [InvoiceAmount], [InvoiceDate], [Remarks], [UpdatedAt]) VALUES (5, 5, CAST(N'2026-10-01' AS Date), N'Raised', NULL, NULL, CAST(N'2026-11-16' AS Date), NULL, CAST(N'2026-11-16T11:17:14.0000000' AS DateTime2))
+GO
+INSERT [dbo].[InvoiceTracking] ([InvoiceTrackingId], [ProjectId], [PeriodMonth], [Status], [InvoiceNumber], [InvoiceAmount], [InvoiceDate], [Remarks], [UpdatedAt]) VALUES (6, 9, CAST(N'2026-10-01' AS Date), N'Raised', NULL, NULL, CAST(N'2026-11-16' AS Date), NULL, CAST(N'2026-11-16T11:05:38.0000000' AS DateTime2))
+GO
+INSERT [dbo].[InvoiceTracking] ([InvoiceTrackingId], [ProjectId], [PeriodMonth], [Status], [InvoiceNumber], [InvoiceAmount], [InvoiceDate], [Remarks], [UpdatedAt]) VALUES (7, 10, CAST(N'2026-10-01' AS Date), N'Raised', NULL, NULL, CAST(N'2026-11-03' AS Date), NULL, CAST(N'2026-11-03T11:08:52.0000000' AS DateTime2))
+GO
+INSERT [dbo].[InvoiceTracking] ([InvoiceTrackingId], [ProjectId], [PeriodMonth], [Status], [InvoiceNumber], [InvoiceAmount], [InvoiceDate], [Remarks], [UpdatedAt]) VALUES (8, 11, CAST(N'2026-10-01' AS Date), N'Raised', NULL, NULL, CAST(N'2026-11-03' AS Date), NULL, CAST(N'2026-11-03T11:12:18.0000000' AS DateTime2))
+GO
+INSERT [dbo].[InvoiceTracking] ([InvoiceTrackingId], [ProjectId], [PeriodMonth], [Status], [InvoiceNumber], [InvoiceAmount], [InvoiceDate], [Remarks], [UpdatedAt]) VALUES (9, 12, CAST(N'2026-10-01' AS Date), N'Raised', NULL, NULL, CAST(N'2026-12-01' AS Date), NULL, CAST(N'2026-12-01T11:05:49.0000000' AS DateTime2))
+GO
+INSERT [dbo].[InvoiceTracking] ([InvoiceTrackingId], [ProjectId], [PeriodMonth], [Status], [InvoiceNumber], [InvoiceAmount], [InvoiceDate], [Remarks], [UpdatedAt]) VALUES (10, 16, CAST(N'2026-10-01' AS Date), N'Raised', NULL, NULL, CAST(N'2026-12-01' AS Date), NULL, CAST(N'2026-12-01T11:09:29.0000000' AS DateTime2))
+GO
+INSERT [dbo].[InvoiceTracking] ([InvoiceTrackingId], [ProjectId], [PeriodMonth], [Status], [InvoiceNumber], [InvoiceAmount], [InvoiceDate], [Remarks], [UpdatedAt]) VALUES (11, 17, CAST(N'2026-10-01' AS Date), N'Raised', NULL, NULL, CAST(N'2026-11-03' AS Date), NULL, CAST(N'2026-11-03T11:12:48.0000000' AS DateTime2))
+GO
+INSERT [dbo].[InvoiceTracking] ([InvoiceTrackingId], [ProjectId], [PeriodMonth], [Status], [InvoiceNumber], [InvoiceAmount], [InvoiceDate], [Remarks], [UpdatedAt]) VALUES (12, 19, CAST(N'2026-10-01' AS Date), N'Raised', NULL, NULL, CAST(N'2026-12-01' AS Date), NULL, CAST(N'2026-12-01T11:09:43.0000000' AS DateTime2))
+GO
+INSERT [dbo].[InvoiceTracking] ([InvoiceTrackingId], [ProjectId], [PeriodMonth], [Status], [InvoiceNumber], [InvoiceAmount], [InvoiceDate], [Remarks], [UpdatedAt]) VALUES (13, 20, CAST(N'2026-10-01' AS Date), N'Raised', NULL, NULL, CAST(N'2026-12-01' AS Date), NULL, CAST(N'2026-12-01T11:05:29.0000000' AS DateTime2))
+GO
+INSERT [dbo].[InvoiceTracking] ([InvoiceTrackingId], [ProjectId], [PeriodMonth], [Status], [InvoiceNumber], [InvoiceAmount], [InvoiceDate], [Remarks], [UpdatedAt]) VALUES (14, 21, CAST(N'2026-10-01' AS Date), N'Raised', NULL, NULL, CAST(N'2026-12-01' AS Date), NULL, CAST(N'2026-12-01T11:04:36.0000000' AS DateTime2))
+GO
+INSERT [dbo].[InvoiceTracking] ([InvoiceTrackingId], [ProjectId], [PeriodMonth], [Status], [InvoiceNumber], [InvoiceAmount], [InvoiceDate], [Remarks], [UpdatedAt]) VALUES (15, 22, CAST(N'2026-10-01' AS Date), N'Raised', NULL, NULL, CAST(N'2026-12-01' AS Date), NULL, CAST(N'2026-12-01T11:05:06.0000000' AS DateTime2))
+GO
+INSERT [dbo].[InvoiceTracking] ([InvoiceTrackingId], [ProjectId], [PeriodMonth], [Status], [InvoiceNumber], [InvoiceAmount], [InvoiceDate], [Remarks], [UpdatedAt]) VALUES (16, 23, CAST(N'2026-10-01' AS Date), N'Raised', NULL, NULL, CAST(N'2026-11-16' AS Date), NULL, CAST(N'2026-11-16T11:04:08.0000000' AS DateTime2))
+GO
+INSERT [dbo].[InvoiceTracking] ([InvoiceTrackingId], [ProjectId], [PeriodMonth], [Status], [InvoiceNumber], [InvoiceAmount], [InvoiceDate], [Remarks], [UpdatedAt]) VALUES (17, 24, CAST(N'2026-10-01' AS Date), N'Raised', NULL, NULL, CAST(N'2026-11-16' AS Date), NULL, CAST(N'2026-11-16T11:04:14.0000000' AS DateTime2))
+GO
+INSERT [dbo].[InvoiceTracking] ([InvoiceTrackingId], [ProjectId], [PeriodMonth], [Status], [InvoiceNumber], [InvoiceAmount], [InvoiceDate], [Remarks], [UpdatedAt]) VALUES (18, 25, CAST(N'2026-10-01' AS Date), N'Pending', NULL, NULL, CAST(N'2026-11-16' AS Date), NULL, CAST(N'2026-11-16T11:17:00.0000000' AS DateTime2))
+GO
+INSERT [dbo].[InvoiceTracking] ([InvoiceTrackingId], [ProjectId], [PeriodMonth], [Status], [InvoiceNumber], [InvoiceAmount], [InvoiceDate], [Remarks], [UpdatedAt]) VALUES (19, 1, CAST(N'2026-09-01' AS Date), N'Pending', NULL, NULL, NULL, NULL, CAST(N'2026-10-26T13:29:46.0000000' AS DateTime2))
+GO
+SET IDENTITY_INSERT [dbo].[InvoiceTracking] OFF
+GO
+SET IDENTITY_INSERT [dbo].[People] ON 
+GO
+INSERT [dbo].[People] ([PersonId], [FullName], [Email], [Role], [IsActive], [CreatedAt]) VALUES (1, N'Sudarshan Cheripalli', NULL, N'Partner', 1, CAST(N'2026-10-12T12:34:02.0000000' AS DateTime2))
+GO
+INSERT [dbo].[People] ([PersonId], [FullName], [Email], [Role], [IsActive], [CreatedAt]) VALUES (2, N'Satyen Makhija', NULL, N'Partner', 1, CAST(N'2026-10-12T12:34:16.0000000' AS DateTime2))
+GO
+INSERT [dbo].[People] ([PersonId], [FullName], [Email], [Role], [IsActive], [CreatedAt]) VALUES (3, N'Raghu Avutapalli', NULL, N'Partner', 1, CAST(N'2026-10-12T12:34:21.0000000' AS DateTime2))
+GO
+INSERT [dbo].[People] ([PersonId], [FullName], [Email], [Role], [IsActive], [CreatedAt]) VALUES (4, N'Kumar Pranav', NULL, N'Partner', 1, CAST(N'2026-10-12T12:34:30.0000000' AS DateTime2))
+GO
+INSERT [dbo].[People] ([PersonId], [FullName], [Email], [Role], [IsActive], [CreatedAt]) VALUES (5, N'Mehul Pithadiya', NULL, N'Director', 1, CAST(N'2026-10-12T12:34:44.0000000' AS DateTime2))
+GO
+INSERT [dbo].[People] ([PersonId], [FullName], [Email], [Role], [IsActive], [CreatedAt]) VALUES (6, N'Rakesh Mopuri', NULL, N'Director', 1, CAST(N'2026-10-12T12:34:49.0000000' AS DateTime2))
+GO
+INSERT [dbo].[People] ([PersonId], [FullName], [Email], [Role], [IsActive], [CreatedAt]) VALUES (7, N'Pramod Moolachery', NULL, N'Director', 1, CAST(N'2026-10-12T12:34:55.0000000' AS DateTime2))
+GO
+INSERT [dbo].[People] ([PersonId], [FullName], [Email], [Role], [IsActive], [CreatedAt]) VALUES (8, N'Tanushree Guruprasad', NULL, N'Manager', 1, CAST(N'2026-10-12T12:35:07.0000000' AS DateTime2))
+GO
+INSERT [dbo].[People] ([PersonId], [FullName], [Email], [Role], [IsActive], [CreatedAt]) VALUES (9, N'Mehul Pithadiya', NULL, N'Manager', 1, CAST(N'2026-10-12T12:35:13.0000000' AS DateTime2))
+GO
+INSERT [dbo].[People] ([PersonId], [FullName], [Email], [Role], [IsActive], [CreatedAt]) VALUES (10, N'Rakesh Mopuri', NULL, N'Manager', 1, CAST(N'2026-10-12T12:35:20.0000000' AS DateTime2))
+GO
+INSERT [dbo].[People] ([PersonId], [FullName], [Email], [Role], [IsActive], [CreatedAt]) VALUES (11, N'Mangesh Deshpande', NULL, N'Manager', 1, CAST(N'2026-10-12T12:35:25.0000000' AS DateTime2))
+GO
+INSERT [dbo].[People] ([PersonId], [FullName], [Email], [Role], [IsActive], [CreatedAt]) VALUES (12, N'Shreya Gupta', NULL, N'Manager', 1, CAST(N'2026-10-12T12:35:32.0000000' AS DateTime2))
+GO
+INSERT [dbo].[People] ([PersonId], [FullName], [Email], [Role], [IsActive], [CreatedAt]) VALUES (13, N'Richa Sharma', NULL, N'Manager', 1, CAST(N'2026-10-12T12:35:41.0000000' AS DateTime2))
+GO
+INSERT [dbo].[People] ([PersonId], [FullName], [Email], [Role], [IsActive], [CreatedAt]) VALUES (14, N'Rachit Saxena', NULL, N'Manager', 1, CAST(N'2026-10-12T12:36:26.0000000' AS DateTime2))
+GO
+SET IDENTITY_INSERT [dbo].[People] OFF
+GO
+SET IDENTITY_INSERT [dbo].[ProjectNotes] ON 
+GO
+INSERT [dbo].[ProjectNotes] ([NoteId], [ProjectId], [NoteDate], [NoteText], [CreatedAt]) VALUES (1, 2, CAST(N'2026-10-12' AS Date), N'Project closed.', CAST(N'2026-10-12T13:42:12.0000000' AS DateTime2))
+GO
+INSERT [dbo].[ProjectNotes] ([NoteId], [ProjectId], [NoteDate], [NoteText], [CreatedAt]) VALUES (2, 26, CAST(N'2026-10-26' AS Date), N'Project closed.', CAST(N'2026-10-26T13:56:55.0000000' AS DateTime2))
+GO
+SET IDENTITY_INSERT [dbo].[ProjectNotes] OFF
+GO
+SET IDENTITY_INSERT [dbo].[Projects] ON 
+GO
+INSERT [dbo].[Projects] ([ProjectId], [WbsL2], [WbsDescription], [ClientId], [PartnerId], [DirectorId], [ManagerId], [ServiceAreaId], [BillingType], [Status], [StartDate], [ClosedDate], [ClosureReason], [CreatedAt], [UpdatedAt], [UpdatedBy]) VALUES (1, N'ABI00290-01-01', N'ABInBev BP Developer Loan Staffing 2026', 1, 1, 6, 8, 1, N'Direct', N'Active', CAST(N'2026-09-30' AS Date), NULL, NULL, CAST(N'2026-10-12T12:45:12.0000000' AS DateTime2), CAST(N'2026-10-12T12:45:12.0000000' AS DateTime2), N'racsaxena')
+GO
+INSERT [dbo].[Projects] ([ProjectId], [WbsL2], [WbsDescription], [ClientId], [PartnerId], [DirectorId], [ManagerId], [ServiceAreaId], [BillingType], [Status], [StartDate], [ClosedDate], [ClosureReason], [CreatedAt], [UpdatedAt], [UpdatedBy]) VALUES (2, N'AST02378-01-01', N'AstraZeneca_ML Model_Open Item Managemen', 2, 3, 7, 12, 1, N'Direct', N'Closed', NULL, CAST(N'2026-10-12' AS Date), NULL, CAST(N'2026-10-12T13:42:06.0000000' AS DateTime2), CAST(N'2026-10-12T13:42:12.0000000' AS DateTime2), N'racsaxena')
+GO
+INSERT [dbo].[Projects] ([ProjectId], [WbsL2], [WbsDescription], [ClientId], [PartnerId], [DirectorId], [ManagerId], [ServiceAreaId], [BillingType], [Status], [StartDate], [ClosedDate], [ClosureReason], [CreatedAt], [UpdatedAt], [UpdatedBy]) VALUES (3, N'CAN12567-01-01', N'Sobeys INC Canada Uipath Resource Offsho', 3, 1, 5, 9, 1, N'Direct', N'Active', NULL, NULL, NULL, CAST(N'2026-10-12T13:44:38.0000000' AS DateTime2), CAST(N'2026-10-12T13:44:38.0000000' AS DateTime2), N'racsaxena')
+GO
+INSERT [dbo].[Projects] ([ProjectId], [WbsL2], [WbsDescription], [ClientId], [PartnerId], [DirectorId], [ManagerId], [ServiceAreaId], [BillingType], [Status], [StartDate], [ClosedDate], [ClosureReason], [CreatedAt], [UpdatedAt], [UpdatedBy]) VALUES (4, N'CARX1635-01-02', N'Cargill Concur Operate', 4, 1, 6, 12, 2, N'Direct', N'Active', NULL, NULL, NULL, CAST(N'2026-10-12T13:45:17.0000000' AS DateTime2), CAST(N'2026-10-12T13:45:17.0000000' AS DateTime2), N'racsaxena')
+GO
+INSERT [dbo].[Projects] ([ProjectId], [WbsL2], [WbsDescription], [ClientId], [PartnerId], [DirectorId], [ManagerId], [ServiceAreaId], [BillingType], [Status], [StartDate], [ClosedDate], [ClosureReason], [CreatedAt], [UpdatedAt], [UpdatedBy]) VALUES (5, N'DAIX1632-01-01', N'MB_Delivery Promise', 5, 1, 6, 12, 1, N'Direct', N'Active', NULL, NULL, NULL, CAST(N'2026-10-12T13:46:27.0000000' AS DateTime2), CAST(N'2026-10-12T13:46:27.0000000' AS DateTime2), N'racsaxena')
+GO
+INSERT [dbo].[Projects] ([ProjectId], [WbsL2], [WbsDescription], [ClientId], [PartnerId], [DirectorId], [ManagerId], [ServiceAreaId], [BillingType], [Status], [StartDate], [ClosedDate], [ClosureReason], [CreatedAt], [UpdatedAt], [UpdatedBy]) VALUES (6, N'DEU03153-01-02', N'GCC-WD-DBank-HRT OPerate', 6, 1, 5, 11, 3, N'Central', N'Active', NULL, NULL, NULL, CAST(N'2026-10-12T13:47:22.0000000' AS DateTime2), CAST(N'2026-10-12T13:47:22.0000000' AS DateTime2), N'racsaxena')
+GO
+INSERT [dbo].[Projects] ([ProjectId], [WbsL2], [WbsDescription], [ClientId], [PartnerId], [DirectorId], [ManagerId], [ServiceAreaId], [BillingType], [Status], [StartDate], [ClosedDate], [ClosureReason], [CreatedAt], [UpdatedAt], [UpdatedBy]) VALUES (7, N'ELI01411-01-01', N'Lilly Loan Staff BAW Engagement', 7, 1, 5, 12, 1, N'Central', N'Active', NULL, NULL, NULL, CAST(N'2026-10-12T13:48:19.0000000' AS DateTime2), CAST(N'2026-10-12T13:49:09.0000000' AS DateTime2), N'racsaxena')
+GO
+INSERT [dbo].[Projects] ([ProjectId], [WbsL2], [WbsDescription], [ClientId], [PartnerId], [DirectorId], [ManagerId], [ServiceAreaId], [BillingType], [Status], [StartDate], [ClosedDate], [ClosureReason], [CreatedAt], [UpdatedAt], [UpdatedBy]) VALUES (8, N'ELIX0299-01-01', N'Lilly Loan Staff Engagement', 7, 1, 5, 12, 1, N'Central', N'Active', NULL, NULL, NULL, CAST(N'2026-10-12T13:50:03.0000000' AS DateTime2), CAST(N'2026-10-12T13:50:03.0000000' AS DateTime2), N'racsaxena')
+GO
+INSERT [dbo].[Projects] ([ProjectId], [WbsL2], [WbsDescription], [ClientId], [PartnerId], [DirectorId], [ManagerId], [ServiceAreaId], [BillingType], [Status], [StartDate], [ClosedDate], [ClosureReason], [CreatedAt], [UpdatedAt], [UpdatedBy]) VALUES (9, N'ISUX0068-01-01', N'Isuzu Automation Development and Support', 8, 1, 5, 12, 1, N'Direct', N'Active', NULL, NULL, NULL, CAST(N'2026-10-12T13:50:41.0000000' AS DateTime2), CAST(N'2026-10-12T13:50:41.0000000' AS DateTime2), N'racsaxena')
+GO
+INSERT [dbo].[Projects] ([ProjectId], [WbsL2], [WbsDescription], [ClientId], [PartnerId], [DirectorId], [ManagerId], [ServiceAreaId], [BillingType], [Status], [StartDate], [ClosedDate], [ClosureReason], [CreatedAt], [UpdatedAt], [UpdatedBy]) VALUES (10, N'MAN03284-01-01', N'Mankind IA Operate - Renewal - 2026', 9, 1, 5, 9, 1, N'Direct', N'Active', NULL, NULL, NULL, CAST(N'2026-10-12T13:51:41.0000000' AS DateTime2), CAST(N'2026-10-12T13:51:41.0000000' AS DateTime2), N'racsaxena')
+GO
+INSERT [dbo].[Projects] ([ProjectId], [WbsL2], [WbsDescription], [ClientId], [PartnerId], [DirectorId], [ManagerId], [ServiceAreaId], [BillingType], [Status], [StartDate], [ClosedDate], [ClosureReason], [CreatedAt], [UpdatedAt], [UpdatedBy]) VALUES (11, N'NOV02963-01-01', N'Novateur Intelligent Automation Implemen', 10, 1, 5, 13, 1, N'Direct', N'Active', NULL, NULL, NULL, CAST(N'2026-10-12T13:52:22.0000000' AS DateTime2), CAST(N'2026-10-12T13:52:22.0000000' AS DateTime2), N'racsaxena')
+GO
+INSERT [dbo].[Projects] ([ProjectId], [WbsL2], [WbsDescription], [ClientId], [PartnerId], [DirectorId], [ManagerId], [ServiceAreaId], [BillingType], [Status], [StartDate], [ClosedDate], [ClosureReason], [CreatedAt], [UpdatedAt], [UpdatedBy]) VALUES (12, N'PAN03186-01-01', N'Panasonic RPA Shared Resource Model', 11, 1, 5, 11, 1, N'Direct', N'Active', NULL, NULL, NULL, CAST(N'2026-10-12T13:53:48.0000000' AS DateTime2), CAST(N'2026-10-12T13:53:48.0000000' AS DateTime2), N'racsaxena')
+GO
+INSERT [dbo].[Projects] ([ProjectId], [WbsL2], [WbsDescription], [ClientId], [PartnerId], [DirectorId], [ManagerId], [ServiceAreaId], [BillingType], [Status], [StartDate], [ClosedDate], [ClosureReason], [CreatedAt], [UpdatedAt], [UpdatedBy]) VALUES (13, N'SHE02320-01-01', N'Shell Automation CoE - 2026', 12, 1, 6, 8, 1, N'Central', N'Active', NULL, NULL, NULL, CAST(N'2026-10-12T13:54:32.0000000' AS DateTime2), CAST(N'2026-10-12T13:54:32.0000000' AS DateTime2), N'racsaxena')
+GO
+INSERT [dbo].[Projects] ([ProjectId], [WbsL2], [WbsDescription], [ClientId], [PartnerId], [DirectorId], [ManagerId], [ServiceAreaId], [BillingType], [Status], [StartDate], [ClosedDate], [ClosureReason], [CreatedAt], [UpdatedAt], [UpdatedBy]) VALUES (14, N'XYZ24353-01-01', N'Bank Reconciliation -  Deloitte Finance', 13, 1, 5, 14, 1, N'Central', N'Active', NULL, NULL, NULL, CAST(N'2026-10-12T13:55:19.0000000' AS DateTime2), CAST(N'2026-10-12T13:55:19.0000000' AS DateTime2), N'racsaxena')
+GO
+INSERT [dbo].[Projects] ([ProjectId], [WbsL2], [WbsDescription], [ClientId], [PartnerId], [DirectorId], [ManagerId], [ServiceAreaId], [BillingType], [Status], [StartDate], [ClosedDate], [ClosureReason], [CreatedAt], [UpdatedAt], [UpdatedBy]) VALUES (15, N'XYZX4534-01-01', N'TTC-TechTDS UiPath Development', 13, 1, 5, 12, 1, N'Central', N'Active', NULL, NULL, NULL, CAST(N'2026-10-12T13:55:51.0000000' AS DateTime2), CAST(N'2026-10-12T13:55:51.0000000' AS DateTime2), N'racsaxena')
+GO
+INSERT [dbo].[Projects] ([ProjectId], [WbsL2], [WbsDescription], [ClientId], [PartnerId], [DirectorId], [ManagerId], [ServiceAreaId], [BillingType], [Status], [StartDate], [ClosedDate], [ClosureReason], [CreatedAt], [UpdatedAt], [UpdatedBy]) VALUES (16, N'LEN01055-01-03', N'Lendlease Finance Systems BPO Operate', 14, 1, 6, 10, 4, N'Direct', N'Active', NULL, NULL, NULL, CAST(N'2026-10-12T13:56:40.0000000' AS DateTime2), CAST(N'2026-10-12T13:56:40.0000000' AS DateTime2), N'racsaxena')
+GO
+INSERT [dbo].[Projects] ([ProjectId], [WbsL2], [WbsDescription], [ClientId], [PartnerId], [DirectorId], [ManagerId], [ServiceAreaId], [BillingType], [Status], [StartDate], [ClosedDate], [ClosureReason], [CreatedAt], [UpdatedAt], [UpdatedBy]) VALUES (17, N'NOV03337-01-01', N'Intelligent Automation Implementation -', 10, 1, 5, 13, 6, N'Direct', N'Active', NULL, NULL, NULL, CAST(N'2026-10-12T13:57:18.0000000' AS DateTime2), CAST(N'2026-10-12T13:58:43.0000000' AS DateTime2), N'racsaxena')
+GO
+INSERT [dbo].[Projects] ([ProjectId], [WbsL2], [WbsDescription], [ClientId], [PartnerId], [DirectorId], [ManagerId], [ServiceAreaId], [BillingType], [Status], [StartDate], [ClosedDate], [ClosureReason], [CreatedAt], [UpdatedAt], [UpdatedBy]) VALUES (18, N'XYZX4535-01-01', N'TTC-DT Notice Tracker UiPath Development', 13, 1, 5, 12, 5, N'Central', N'Active', NULL, NULL, NULL, CAST(N'2026-10-12T13:58:11.0000000' AS DateTime2), CAST(N'2026-10-12T13:58:11.0000000' AS DateTime2), N'racsaxena')
+GO
+INSERT [dbo].[Projects] ([ProjectId], [WbsL2], [WbsDescription], [ClientId], [PartnerId], [DirectorId], [ManagerId], [ServiceAreaId], [BillingType], [Status], [StartDate], [ClosedDate], [ClosureReason], [CreatedAt], [UpdatedAt], [UpdatedBy]) VALUES (19, N'SHEX0540-01-01', N'Shell Automation CoE - 2025', 12, 1, 6, 10, 6, N'Direct', N'Active', NULL, NULL, NULL, CAST(N'2026-10-12T14:01:35.0000000' AS DateTime2), CAST(N'2026-10-12T14:01:35.0000000' AS DateTime2), N'racsaxena')
+GO
+INSERT [dbo].[Projects] ([ProjectId], [WbsL2], [WbsDescription], [ClientId], [PartnerId], [DirectorId], [ManagerId], [ServiceAreaId], [BillingType], [Status], [StartDate], [ClosedDate], [ClosureReason], [CreatedAt], [UpdatedAt], [UpdatedBy]) VALUES (20, N'MER05106-01-01', N'MBRDI - Power platform Development - MS', 15, 1, 6, 11, 7, N'Direct', N'Active', NULL, NULL, NULL, CAST(N'2026-10-12T14:02:21.0000000' AS DateTime2), CAST(N'2026-10-12T14:02:21.0000000' AS DateTime2), N'racsaxena')
+GO
+INSERT [dbo].[Projects] ([ProjectId], [WbsL2], [WbsDescription], [ClientId], [PartnerId], [DirectorId], [ManagerId], [ServiceAreaId], [BillingType], [Status], [StartDate], [ClosedDate], [ClosureReason], [CreatedAt], [UpdatedAt], [UpdatedBy]) VALUES (21, N'USA27037-01-01', N'HCSC Claims Agentic', 16, 1, 6, 11, 6, N'Direct', N'Active', NULL, NULL, NULL, CAST(N'2026-10-12T14:03:03.0000000' AS DateTime2), CAST(N'2026-10-12T14:03:03.0000000' AS DateTime2), N'racsaxena')
+GO
+INSERT [dbo].[Projects] ([ProjectId], [WbsL2], [WbsDescription], [ClientId], [PartnerId], [DirectorId], [ManagerId], [ServiceAreaId], [BillingType], [Status], [StartDate], [ClosedDate], [ClosureReason], [CreatedAt], [UpdatedAt], [UpdatedBy]) VALUES (22, N'USA27037-01-02', N'HCSC Claims Agentic', 16, 4, 6, 11, 6, N'Direct', N'Active', NULL, NULL, NULL, CAST(N'2026-10-12T14:03:29.0000000' AS DateTime2), CAST(N'2026-10-12T14:04:45.0000000' AS DateTime2), N'racsaxena')
+GO
+INSERT [dbo].[Projects] ([ProjectId], [WbsL2], [WbsDescription], [ClientId], [PartnerId], [DirectorId], [ManagerId], [ServiceAreaId], [BillingType], [Status], [StartDate], [ClosedDate], [ClosureReason], [CreatedAt], [UpdatedAt], [UpdatedBy]) VALUES (23, N'ABB02675-01-01', N'ABB - GCP Agentic AI-ADMM', 17, 4, 5, 9, 7, N'Direct', N'Active', NULL, NULL, NULL, CAST(N'2026-10-12T14:04:25.0000000' AS DateTime2), CAST(N'2026-10-12T14:04:25.0000000' AS DateTime2), N'racsaxena')
+GO
+INSERT [dbo].[Projects] ([ProjectId], [WbsL2], [WbsDescription], [ClientId], [PartnerId], [DirectorId], [ManagerId], [ServiceAreaId], [BillingType], [Status], [StartDate], [ClosedDate], [ClosureReason], [CreatedAt], [UpdatedAt], [UpdatedBy]) VALUES (24, N'ABB02675-01-02', N'ABB - GCP Agentic AI-ADMM', 17, 1, 5, 9, 7, N'Direct', N'Active', NULL, NULL, NULL, CAST(N'2026-10-12T14:05:22.0000000' AS DateTime2), CAST(N'2026-10-12T14:05:22.0000000' AS DateTime2), N'racsaxena')
+GO
+INSERT [dbo].[Projects] ([ProjectId], [WbsL2], [WbsDescription], [ClientId], [PartnerId], [DirectorId], [ManagerId], [ServiceAreaId], [BillingType], [Status], [StartDate], [ClosedDate], [ClosureReason], [CreatedAt], [UpdatedAt], [UpdatedBy]) VALUES (25, N'LUC00536-01', NULL, 18, 1, 6, 12, NULL, N'Direct', N'Active', NULL, NULL, NULL, CAST(N'2026-10-12T14:06:00.0000000' AS DateTime2), CAST(N'2026-10-12T14:06:00.0000000' AS DateTime2), N'racsaxena')
+GO
+INSERT [dbo].[Projects] ([ProjectId], [WbsL2], [WbsDescription], [ClientId], [PartnerId], [DirectorId], [ManagerId], [ServiceAreaId], [BillingType], [Status], [StartDate], [ClosedDate], [ClosureReason], [CreatedAt], [UpdatedAt], [UpdatedBy]) VALUES (26, N'USA20982-01-01', N'Deloitte Global AI Use Case Repository', 19, 2, NULL, 13, 1, N'Direct', N'Closed', NULL, CAST(N'2026-10-12' AS Date), NULL, CAST(N'2026-10-26T13:51:11.0000000' AS DateTime2), CAST(N'2026-10-26T13:56:55.0000000' AS DateTime2), N'racsaxena')
+GO
+INSERT [dbo].[Projects] ([ProjectId], [WbsL2], [WbsDescription], [ClientId], [PartnerId], [DirectorId], [ManagerId], [ServiceAreaId], [BillingType], [Status], [StartDate], [ClosedDate], [ClosureReason], [CreatedAt], [UpdatedAt], [UpdatedBy]) VALUES (27, N'CAR08879-01-01-01-1000', N'Data Engineering - CGC', 20, 1, NULL, 12, 1, N'Direct', N'Active', NULL, NULL, NULL, CAST(N'2026-11-16T06:14:16.0000000' AS DateTime2), CAST(N'2026-11-16T06:14:16.0000000' AS DateTime2), N'racsaxena')
+GO
+INSERT [dbo].[Projects] ([ProjectId], [WbsL2], [WbsDescription], [ClientId], [PartnerId], [DirectorId], [ManagerId], [ServiceAreaId], [BillingType], [Status], [StartDate], [ClosedDate], [ClosureReason], [CreatedAt], [UpdatedAt], [UpdatedBy]) VALUES (28, N'DEL36844-01-01', N'Supply Chain Modernization Extension 5', 21, 1, NULL, 12, 1, N'Direct', N'Active', NULL, NULL, NULL, CAST(N'2026-11-16T06:17:49.0000000' AS DateTime2), CAST(N'2026-11-16T06:17:49.0000000' AS DateTime2), N'racsaxena')
+GO
+SET IDENTITY_INSERT [dbo].[Projects] OFF
+GO
+SET IDENTITY_INSERT [dbo].[ServiceAreas] ON 
+GO
+INSERT [dbo].[ServiceAreas] ([ServiceAreaId], [Name], [IsActive]) VALUES (1, N'Artificial Intelligence & Data', 1)
+GO
+INSERT [dbo].[ServiceAreas] ([ServiceAreaId], [Name], [IsActive]) VALUES (2, N'Accounting & Reporting', 1)
+GO
+INSERT [dbo].[ServiceAreas] ([ServiceAreaId], [Name], [IsActive]) VALUES (3, N'HR Strategy & Technology', 1)
+GO
+INSERT [dbo].[ServiceAreas] ([ServiceAreaId], [Name], [IsActive]) VALUES (4, N'Finance Transformation', 1)
+GO
+INSERT [dbo].[ServiceAreas] ([ServiceAreaId], [Name], [IsActive]) VALUES (5, N'AP FIN Financial Accnting', 1)
+GO
+INSERT [dbo].[ServiceAreas] ([ServiceAreaId], [Name], [IsActive]) VALUES (6, N'AP FIN Financial Accounting', 1)
+GO
+INSERT [dbo].[ServiceAreas] ([ServiceAreaId], [Name], [IsActive]) VALUES (7, N'Engineering', 1)
+GO
+SET IDENTITY_INSERT [dbo].[ServiceAreas] OFF
+GO
+SET ANSI_PADDING ON
+GO
+/****** Object:  Index [IX_ActionItems_Project_Status]    Script Date: 08-12-2026 17:05:26 ******/
+CREATE NONCLUSTERED INDEX [IX_ActionItems_Project_Status] ON [dbo].[ActionItems]
+(
+	[ProjectId] ASC,
+	[Status] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+GO
+SET ANSI_PADDING ON
+GO
+/****** Object:  Index [IX_ActionItems_Status_Due]    Script Date: 08-12-2026 17:05:26 ******/
+CREATE NONCLUSTERED INDEX [IX_ActionItems_Status_Due] ON [dbo].[ActionItems]
+(
+	[Status] ASC,
+	[DueDate] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+GO
+/****** Object:  Index [UX_ActionItems_Invoice]    Script Date: 08-12-2026 17:05:26 ******/
+CREATE UNIQUE NONCLUSTERED INDEX [UX_ActionItems_Invoice] ON [dbo].[ActionItems]
+(
+	[InvoiceTrackingId] ASC
+)
+WHERE ([InvoiceTrackingId] IS NOT NULL)
+WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+GO
+/****** Object:  Index [UX_ActionItems_Recurring]    Script Date: 08-12-2026 17:05:26 ******/
+CREATE UNIQUE NONCLUSTERED INDEX [UX_ActionItems_Recurring] ON [dbo].[ActionItems]
+(
+	[RecurringActionId] ASC,
+	[PeriodMonth] ASC
+)
+WHERE ([RecurringActionId] IS NOT NULL)
+WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+GO
+/****** Object:  Index [IX_ActionItemUpdates_Item]    Script Date: 08-12-2026 17:05:26 ******/
+CREATE NONCLUSTERED INDEX [IX_ActionItemUpdates_Item] ON [dbo].[ActionItemUpdates]
+(
+	[ActionItemId] ASC,
+	[UpdateDate] DESC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+GO
+SET ANSI_PADDING ON
+GO
+/****** Object:  Index [IX_AuditLog_Entity]    Script Date: 08-12-2026 17:05:26 ******/
+CREATE NONCLUSTERED INDEX [IX_AuditLog_Entity] ON [dbo].[AuditLog]
+(
+	[EntityName] ASC,
+	[EntityId] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+GO
+SET ANSI_PADDING ON
+GO
+/****** Object:  Index [UQ_Clients_Name]    Script Date: 08-12-2026 17:05:26 ******/
+ALTER TABLE [dbo].[Clients] ADD  CONSTRAINT [UQ_Clients_Name] UNIQUE NONCLUSTERED 
+(
+	[Name] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+GO
+SET ANSI_PADDING ON
+GO
+/****** Object:  Index [IX_GeneralActionItems_Person_Status]    Script Date: 08-12-2026 17:05:26 ******/
+CREATE NONCLUSTERED INDEX [IX_GeneralActionItems_Person_Status] ON [dbo].[GeneralActionItems]
+(
+	[PersonId] ASC,
+	[Status] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+GO
+SET ANSI_PADDING ON
+GO
+/****** Object:  Index [IX_GeneralActionItems_Status_Due]    Script Date: 08-12-2026 17:05:26 ******/
+CREATE NONCLUSTERED INDEX [IX_GeneralActionItems_Status_Due] ON [dbo].[GeneralActionItems]
+(
+	[Status] ASC,
+	[DueDate] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+GO
+/****** Object:  Index [IX_GeneralActionItemUpdates_Item]    Script Date: 08-12-2026 17:05:26 ******/
+CREATE NONCLUSTERED INDEX [IX_GeneralActionItemUpdates_Item] ON [dbo].[GeneralActionItemUpdates]
+(
+	[GeneralActionItemId] ASC,
+	[UpdateDate] DESC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+GO
+/****** Object:  Index [IX_GeneralUpdates_Project]    Script Date: 08-12-2026 17:05:26 ******/
+CREATE NONCLUSTERED INDEX [IX_GeneralUpdates_Project] ON [dbo].[GeneralUpdates]
+(
+	[ProjectId] ASC,
+	[CreatedAt] DESC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+GO
+/****** Object:  Index [UQ_InvoiceTracking_Project_Month]    Script Date: 08-12-2026 17:05:26 ******/
+ALTER TABLE [dbo].[InvoiceTracking] ADD  CONSTRAINT [UQ_InvoiceTracking_Project_Month] UNIQUE NONCLUSTERED 
+(
+	[ProjectId] ASC,
+	[PeriodMonth] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+GO
+SET ANSI_PADDING ON
+GO
+/****** Object:  Index [IX_InvoiceTracking_Month]    Script Date: 08-12-2026 17:05:26 ******/
+CREATE NONCLUSTERED INDEX [IX_InvoiceTracking_Month] ON [dbo].[InvoiceTracking]
+(
+	[PeriodMonth] ASC,
+	[Status] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+GO
+SET ANSI_PADDING ON
+GO
+/****** Object:  Index [UQ_People_Name_Role]    Script Date: 08-12-2026 17:05:26 ******/
+ALTER TABLE [dbo].[People] ADD  CONSTRAINT [UQ_People_Name_Role] UNIQUE NONCLUSTERED 
+(
+	[FullName] ASC,
+	[Role] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+GO
+/****** Object:  Index [IX_ProjectNotes_Project]    Script Date: 08-12-2026 17:05:26 ******/
+CREATE NONCLUSTERED INDEX [IX_ProjectNotes_Project] ON [dbo].[ProjectNotes]
+(
+	[ProjectId] ASC,
+	[NoteDate] DESC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+GO
+SET ANSI_PADDING ON
+GO
+/****** Object:  Index [UQ_Projects_WbsL2]    Script Date: 08-12-2026 17:05:26 ******/
+ALTER TABLE [dbo].[Projects] ADD  CONSTRAINT [UQ_Projects_WbsL2] UNIQUE NONCLUSTERED 
+(
+	[WbsL2] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+GO
+/****** Object:  Index [IX_Projects_Client]    Script Date: 08-12-2026 17:05:26 ******/
+CREATE NONCLUSTERED INDEX [IX_Projects_Client] ON [dbo].[Projects]
+(
+	[ClientId] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+GO
+SET ANSI_PADDING ON
+GO
+/****** Object:  Index [IX_Projects_Manager]    Script Date: 08-12-2026 17:05:26 ******/
+CREATE NONCLUSTERED INDEX [IX_Projects_Manager] ON [dbo].[Projects]
+(
+	[ManagerId] ASC,
+	[Status] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+GO
+SET ANSI_PADDING ON
+GO
+/****** Object:  Index [IX_Projects_Partner]    Script Date: 08-12-2026 17:05:26 ******/
+CREATE NONCLUSTERED INDEX [IX_Projects_Partner] ON [dbo].[Projects]
+(
+	[PartnerId] ASC,
+	[Status] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+GO
+/****** Object:  Index [IX_RecurringActions_Project]    Script Date: 08-12-2026 17:05:26 ******/
+CREATE NONCLUSTERED INDEX [IX_RecurringActions_Project] ON [dbo].[RecurringActions]
+(
+	[ProjectId] ASC,
+	[IsActive] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+GO
+SET ANSI_PADDING ON
+GO
+/****** Object:  Index [UQ_ServiceAreas_Name]    Script Date: 08-12-2026 17:05:26 ******/
+ALTER TABLE [dbo].[ServiceAreas] ADD  CONSTRAINT [UQ_ServiceAreas_Name] UNIQUE NONCLUSTERED 
+(
+	[Name] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+GO
+ALTER TABLE [dbo].[ActionItems] ADD  CONSTRAINT [DF_ActionItems_Source]  DEFAULT (N'Manual') FOR [Source]
+GO
+ALTER TABLE [dbo].[ActionItems] ADD  CONSTRAINT [DF_ActionItems_Status]  DEFAULT (N'Open') FOR [Status]
+GO
+ALTER TABLE [dbo].[ActionItems] ADD  CONSTRAINT [DF_ActionItems_Priority]  DEFAULT (N'Normal') FOR [Priority]
+GO
+ALTER TABLE [dbo].[ActionItems] ADD  CONSTRAINT [DF_ActionItems_CreatedAt]  DEFAULT (sysutcdatetime()) FOR [CreatedAt]
+GO
+ALTER TABLE [dbo].[ActionItems] ADD  CONSTRAINT [DF_ActionItems_UpdatedAt]  DEFAULT (sysutcdatetime()) FOR [UpdatedAt]
+GO
+ALTER TABLE [dbo].[ActionItemUpdates] ADD  CONSTRAINT [DF_ActionItemUpdates_CreatedAt]  DEFAULT (sysutcdatetime()) FOR [CreatedAt]
+GO
+ALTER TABLE [dbo].[AuditLog] ADD  CONSTRAINT [DF_AuditLog_ChangedAt]  DEFAULT (sysutcdatetime()) FOR [ChangedAt]
+GO
+ALTER TABLE [dbo].[Clients] ADD  CONSTRAINT [DF_Clients_IsActive]  DEFAULT ((1)) FOR [IsActive]
+GO
+ALTER TABLE [dbo].[Clients] ADD  CONSTRAINT [DF_Clients_CreatedAt]  DEFAULT (sysutcdatetime()) FOR [CreatedAt]
+GO
+ALTER TABLE [dbo].[GeneralActionItems] ADD  CONSTRAINT [DF_GeneralActionItems_Status]  DEFAULT (N'Open') FOR [Status]
+GO
+ALTER TABLE [dbo].[GeneralActionItems] ADD  CONSTRAINT [DF_GeneralActionItems_Priority]  DEFAULT (N'Normal') FOR [Priority]
+GO
+ALTER TABLE [dbo].[GeneralActionItems] ADD  CONSTRAINT [DF_GeneralActionItems_CreatedAt]  DEFAULT (sysutcdatetime()) FOR [CreatedAt]
+GO
+ALTER TABLE [dbo].[GeneralActionItems] ADD  CONSTRAINT [DF_GeneralActionItems_UpdatedAt]  DEFAULT (sysutcdatetime()) FOR [UpdatedAt]
+GO
+ALTER TABLE [dbo].[GeneralActionItemUpdates] ADD  CONSTRAINT [DF_GeneralActionItemUpdates_CreatedAt]  DEFAULT (sysutcdatetime()) FOR [CreatedAt]
+GO
+ALTER TABLE [dbo].[GeneralUpdates] ADD  CONSTRAINT [DF_GeneralUpdates_CreatedAt]  DEFAULT (sysutcdatetime()) FOR [CreatedAt]
+GO
+ALTER TABLE [dbo].[InvoiceTracking] ADD  CONSTRAINT [DF_InvoiceTracking_Status]  DEFAULT (N'Pending') FOR [Status]
+GO
+ALTER TABLE [dbo].[InvoiceTracking] ADD  CONSTRAINT [DF_InvoiceTracking_UpdatedAt]  DEFAULT (sysutcdatetime()) FOR [UpdatedAt]
+GO
+ALTER TABLE [dbo].[People] ADD  CONSTRAINT [DF_People_IsActive]  DEFAULT ((1)) FOR [IsActive]
+GO
+ALTER TABLE [dbo].[People] ADD  CONSTRAINT [DF_People_CreatedAt]  DEFAULT (sysutcdatetime()) FOR [CreatedAt]
+GO
+ALTER TABLE [dbo].[ProjectNotes] ADD  CONSTRAINT [DF_ProjectNotes_CreatedAt]  DEFAULT (sysutcdatetime()) FOR [CreatedAt]
+GO
+ALTER TABLE [dbo].[Projects] ADD  CONSTRAINT [DF_Projects_BillingType]  DEFAULT (N'Direct') FOR [BillingType]
+GO
+ALTER TABLE [dbo].[Projects] ADD  CONSTRAINT [DF_Projects_Status]  DEFAULT (N'Active') FOR [Status]
+GO
+ALTER TABLE [dbo].[Projects] ADD  CONSTRAINT [DF_Projects_CreatedAt]  DEFAULT (sysutcdatetime()) FOR [CreatedAt]
+GO
+ALTER TABLE [dbo].[Projects] ADD  CONSTRAINT [DF_Projects_UpdatedAt]  DEFAULT (sysutcdatetime()) FOR [UpdatedAt]
+GO
+ALTER TABLE [dbo].[RecurringActions] ADD  CONSTRAINT [DF_RecurringActions_Frequency]  DEFAULT (N'Monthly') FOR [Frequency]
+GO
+ALTER TABLE [dbo].[RecurringActions] ADD  CONSTRAINT [DF_RecurringActions_DueDay]  DEFAULT ((5)) FOR [DueDay]
+GO
+ALTER TABLE [dbo].[RecurringActions] ADD  CONSTRAINT [DF_RecurringActions_IsActive]  DEFAULT ((1)) FOR [IsActive]
+GO
+ALTER TABLE [dbo].[RecurringActions] ADD  CONSTRAINT [DF_RecurringActions_CreatedAt]  DEFAULT (sysutcdatetime()) FOR [CreatedAt]
+GO
+ALTER TABLE [dbo].[ServiceAreas] ADD  CONSTRAINT [DF_ServiceAreas_IsActive]  DEFAULT ((1)) FOR [IsActive]
+GO
+ALTER TABLE [dbo].[ActionItems]  WITH CHECK ADD  CONSTRAINT [FK_ActionItems_InvoiceTracking] FOREIGN KEY([InvoiceTrackingId])
+REFERENCES [dbo].[InvoiceTracking] ([InvoiceTrackingId])
+GO
+ALTER TABLE [dbo].[ActionItems] CHECK CONSTRAINT [FK_ActionItems_InvoiceTracking]
+GO
+ALTER TABLE [dbo].[ActionItems]  WITH CHECK ADD  CONSTRAINT [FK_ActionItems_Projects] FOREIGN KEY([ProjectId])
+REFERENCES [dbo].[Projects] ([ProjectId])
+GO
+ALTER TABLE [dbo].[ActionItems] CHECK CONSTRAINT [FK_ActionItems_Projects]
+GO
+ALTER TABLE [dbo].[ActionItems]  WITH CHECK ADD  CONSTRAINT [FK_ActionItems_RecurringActions] FOREIGN KEY([RecurringActionId])
+REFERENCES [dbo].[RecurringActions] ([RecurringActionId])
+GO
+ALTER TABLE [dbo].[ActionItems] CHECK CONSTRAINT [FK_ActionItems_RecurringActions]
+GO
+ALTER TABLE [dbo].[ActionItemUpdates]  WITH CHECK ADD  CONSTRAINT [FK_ActionItemUpdates_ActionItems] FOREIGN KEY([ActionItemId])
+REFERENCES [dbo].[ActionItems] ([ActionItemId])
+GO
+ALTER TABLE [dbo].[ActionItemUpdates] CHECK CONSTRAINT [FK_ActionItemUpdates_ActionItems]
+GO
+ALTER TABLE [dbo].[GeneralActionItems]  WITH CHECK ADD  CONSTRAINT [FK_GeneralActionItems_People] FOREIGN KEY([PersonId])
+REFERENCES [dbo].[People] ([PersonId])
+GO
+ALTER TABLE [dbo].[GeneralActionItems] CHECK CONSTRAINT [FK_GeneralActionItems_People]
+GO
+ALTER TABLE [dbo].[GeneralActionItemUpdates]  WITH CHECK ADD  CONSTRAINT [FK_GeneralActionItemUpdates_Items] FOREIGN KEY([GeneralActionItemId])
+REFERENCES [dbo].[GeneralActionItems] ([GeneralActionItemId])
+GO
+ALTER TABLE [dbo].[GeneralActionItemUpdates] CHECK CONSTRAINT [FK_GeneralActionItemUpdates_Items]
+GO
+ALTER TABLE [dbo].[GeneralUpdates]  WITH CHECK ADD  CONSTRAINT [FK_GeneralUpdates_Projects] FOREIGN KEY([ProjectId])
+REFERENCES [dbo].[Projects] ([ProjectId])
+GO
+ALTER TABLE [dbo].[GeneralUpdates] CHECK CONSTRAINT [FK_GeneralUpdates_Projects]
+GO
+ALTER TABLE [dbo].[InvoiceTracking]  WITH CHECK ADD  CONSTRAINT [FK_InvoiceTracking_Projects] FOREIGN KEY([ProjectId])
+REFERENCES [dbo].[Projects] ([ProjectId])
+GO
+ALTER TABLE [dbo].[InvoiceTracking] CHECK CONSTRAINT [FK_InvoiceTracking_Projects]
+GO
+ALTER TABLE [dbo].[ProjectNotes]  WITH CHECK ADD  CONSTRAINT [FK_ProjectNotes_Projects] FOREIGN KEY([ProjectId])
+REFERENCES [dbo].[Projects] ([ProjectId])
+GO
+ALTER TABLE [dbo].[ProjectNotes] CHECK CONSTRAINT [FK_ProjectNotes_Projects]
+GO
+ALTER TABLE [dbo].[Projects]  WITH CHECK ADD  CONSTRAINT [FK_Projects_Clients] FOREIGN KEY([ClientId])
+REFERENCES [dbo].[Clients] ([ClientId])
+GO
+ALTER TABLE [dbo].[Projects] CHECK CONSTRAINT [FK_Projects_Clients]
+GO
+ALTER TABLE [dbo].[Projects]  WITH CHECK ADD  CONSTRAINT [FK_Projects_Director] FOREIGN KEY([DirectorId])
+REFERENCES [dbo].[People] ([PersonId])
+GO
+ALTER TABLE [dbo].[Projects] CHECK CONSTRAINT [FK_Projects_Director]
+GO
+ALTER TABLE [dbo].[Projects]  WITH CHECK ADD  CONSTRAINT [FK_Projects_Manager] FOREIGN KEY([ManagerId])
+REFERENCES [dbo].[People] ([PersonId])
+GO
+ALTER TABLE [dbo].[Projects] CHECK CONSTRAINT [FK_Projects_Manager]
+GO
+ALTER TABLE [dbo].[Projects]  WITH CHECK ADD  CONSTRAINT [FK_Projects_Partner] FOREIGN KEY([PartnerId])
+REFERENCES [dbo].[People] ([PersonId])
+GO
+ALTER TABLE [dbo].[Projects] CHECK CONSTRAINT [FK_Projects_Partner]
+GO
+ALTER TABLE [dbo].[Projects]  WITH CHECK ADD  CONSTRAINT [FK_Projects_ServiceAreas] FOREIGN KEY([ServiceAreaId])
+REFERENCES [dbo].[ServiceAreas] ([ServiceAreaId])
+GO
+ALTER TABLE [dbo].[Projects] CHECK CONSTRAINT [FK_Projects_ServiceAreas]
+GO
+ALTER TABLE [dbo].[RecurringActions]  WITH CHECK ADD  CONSTRAINT [FK_RecurringActions_Projects] FOREIGN KEY([ProjectId])
+REFERENCES [dbo].[Projects] ([ProjectId])
+GO
+ALTER TABLE [dbo].[RecurringActions] CHECK CONSTRAINT [FK_RecurringActions_Projects]
+GO
+ALTER TABLE [dbo].[ActionItems]  WITH CHECK ADD  CONSTRAINT [CK_ActionItems_Priority] CHECK  (([Priority]=N'High' OR [Priority]=N'Normal' OR [Priority]=N'Low'))
+GO
+ALTER TABLE [dbo].[ActionItems] CHECK CONSTRAINT [CK_ActionItems_Priority]
+GO
+ALTER TABLE [dbo].[ActionItems]  WITH CHECK ADD  CONSTRAINT [CK_ActionItems_Source] CHECK  (([Source]=N'Recurring' OR [Source]=N'Invoice' OR [Source]=N'Manual'))
+GO
+ALTER TABLE [dbo].[ActionItems] CHECK CONSTRAINT [CK_ActionItems_Source]
+GO
+ALTER TABLE [dbo].[ActionItems]  WITH CHECK ADD  CONSTRAINT [CK_ActionItems_Status] CHECK  (([Status]=N'Cancelled' OR [Status]=N'Done' OR [Status]=N'InProgress' OR [Status]=N'Open'))
+GO
+ALTER TABLE [dbo].[ActionItems] CHECK CONSTRAINT [CK_ActionItems_Status]
+GO
+ALTER TABLE [dbo].[GeneralActionItems]  WITH CHECK ADD  CONSTRAINT [CK_GeneralActionItems_Priority] CHECK  (([Priority]=N'High' OR [Priority]=N'Normal' OR [Priority]=N'Low'))
+GO
+ALTER TABLE [dbo].[GeneralActionItems] CHECK CONSTRAINT [CK_GeneralActionItems_Priority]
+GO
+ALTER TABLE [dbo].[GeneralActionItems]  WITH CHECK ADD  CONSTRAINT [CK_GeneralActionItems_Status] CHECK  (([Status]=N'Cancelled' OR [Status]=N'Done' OR [Status]=N'InProgress' OR [Status]=N'Open'))
+GO
+ALTER TABLE [dbo].[GeneralActionItems] CHECK CONSTRAINT [CK_GeneralActionItems_Status]
+GO
+ALTER TABLE [dbo].[InvoiceTracking]  WITH CHECK ADD  CONSTRAINT [CK_InvoiceTracking_Month] CHECK  ((datepart(day,[PeriodMonth])=(1)))
+GO
+ALTER TABLE [dbo].[InvoiceTracking] CHECK CONSTRAINT [CK_InvoiceTracking_Month]
+GO
+ALTER TABLE [dbo].[InvoiceTracking]  WITH CHECK ADD  CONSTRAINT [CK_InvoiceTracking_Status] CHECK  (([Status]=N'NotRequired' OR [Status]=N'Raised' OR [Status]=N'OnHold' OR [Status]=N'ToBeRaised' OR [Status]=N'Pending'))
+GO
+ALTER TABLE [dbo].[InvoiceTracking] CHECK CONSTRAINT [CK_InvoiceTracking_Status]
+GO
+ALTER TABLE [dbo].[People]  WITH CHECK ADD  CONSTRAINT [CK_People_Role] CHECK  (([Role]=N'Manager' OR [Role]=N'Director' OR [Role]=N'Partner'))
+GO
+ALTER TABLE [dbo].[People] CHECK CONSTRAINT [CK_People_Role]
+GO
+ALTER TABLE [dbo].[Projects]  WITH CHECK ADD  CONSTRAINT [CK_Projects_BillingType] CHECK  (([BillingType]=N'Central' OR [BillingType]=N'Direct'))
+GO
+ALTER TABLE [dbo].[Projects] CHECK CONSTRAINT [CK_Projects_BillingType]
+GO
+ALTER TABLE [dbo].[Projects]  WITH CHECK ADD  CONSTRAINT [CK_Projects_Closed] CHECK  (([Status]=N'Active' OR [ClosedDate] IS NOT NULL))
+GO
+ALTER TABLE [dbo].[Projects] CHECK CONSTRAINT [CK_Projects_Closed]
+GO
+ALTER TABLE [dbo].[Projects]  WITH CHECK ADD  CONSTRAINT [CK_Projects_Status] CHECK  (([Status]=N'Closed' OR [Status]=N'Active'))
+GO
+ALTER TABLE [dbo].[Projects] CHECK CONSTRAINT [CK_Projects_Status]
+GO
+ALTER TABLE [dbo].[RecurringActions]  WITH CHECK ADD  CONSTRAINT [CK_RecurringActions_DueDay] CHECK  (([DueDay]>=(1) AND [DueDay]<=(28)))
+GO
+ALTER TABLE [dbo].[RecurringActions] CHECK CONSTRAINT [CK_RecurringActions_DueDay]
+GO
+ALTER TABLE [dbo].[RecurringActions]  WITH CHECK ADD  CONSTRAINT [CK_RecurringActions_Frequency] CHECK  (([Frequency]=N'Quarterly' OR [Frequency]=N'Monthly'))
+GO
+ALTER TABLE [dbo].[RecurringActions] CHECK CONSTRAINT [CK_RecurringActions_Frequency]
+GO
+ALTER TABLE [dbo].[RecurringActions]  WITH CHECK ADD  CONSTRAINT [CK_RecurringActions_Start] CHECK  ((datepart(day,[StartMonth])=(1)))
+GO
+ALTER TABLE [dbo].[RecurringActions] CHECK CONSTRAINT [CK_RecurringActions_Start]
+GO
+USE [master]
+GO
+ALTER DATABASE [FinTracker] SET  READ_WRITE 
+GO
