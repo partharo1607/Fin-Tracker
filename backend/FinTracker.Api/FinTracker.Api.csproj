@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>FinTracker.Api</RootNamespace>
+    <InvariantGlobalization>false</InvariantGlobalization>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="9.0.*" />
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="9.0.*" />
+    <PackageReference Include="Swashbuckle.AspNetCore.SwaggerUI" Version="9.*" />
+    <PackageReference Include="ClosedXML" Version="0.105.*" />
+  </ItemGroup>
+
+  <!-- The SQL schema script is the single source of truth for the database.
+       It is embedded so the API can create the tables on first run. -->
+  <ItemGroup>
+    <EmbeddedResource Include="..\..\database\02_schema.sql" LogicalName="FinTracker.Schema.sql" />
+  </ItemGroup>
+
+</Project>
